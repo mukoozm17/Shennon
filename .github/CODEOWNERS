@@ -1,0 +1,18 @@
+# Default project owner
+* @sergerevadev-boop
+
+# Personal workspaces
+/serge/          @sergerevadev-boop
+/mukoozm/        @mukoozm
+/Nagidotar339/   @Nagidotar339
+/magicalseal/    @magicalseal
+/lawkay143/      @lawkay143
+/D3n41k_2008/    @D3n41k_2008
+
+# Protected project infrastructure
+/.github/        @sergerevadev-boop
+/.githooks/      @sergerevadev-boop
+/access-control/ @sergerevadev-boop
+/AGENTS.md       @sergerevadev-boop
+/README.md       @sergerevadev-boop
+/.gitignore      @sergerevadev-boop
