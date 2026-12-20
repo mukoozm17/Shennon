@@ -167,6 +167,8 @@ def ref_allowed(ref,person,gp):
 def check_push(root,remote,lines,person,gp,identity=True):
     check_remote(root,gp,remote)
     if identity and ssh_identity(root,gp,remote).lower()!=person['github_login'].lower(): raise Blocked('SSH actor differs from local binding')
+    if not lines:
+        return {'commits': 0, 'paths': [], 'note': 'nothing to push'}
     if len(lines)!=1: raise Blocked('one explicit branch update required')
     local_ref,new,remote_ref,old=lines[0].split()
     if not ref_allowed(remote_ref,person,gp) or local_ref!=remote_ref or new==ZERO: raise Blocked('forbidden ref, delete, or cross-branch push')

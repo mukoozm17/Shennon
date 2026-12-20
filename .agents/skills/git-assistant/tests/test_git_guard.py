@@ -65,6 +65,11 @@ class GuardTests(unittest.TestCase):
     def test_push_delete_and_multi(self):
         for lines in [[f'refs/heads/main {g.ZERO} refs/heads/main {self.base}'],[f'refs/heads/main {self.base} refs/heads/main {self.base}']*2]:
             with self.assertRaises(g.Blocked):g.check_push(self.r,'origin',lines,P,GP,identity=False)
+    def test_push_nothing_to_send(self):
+        result = g.check_push(self.r,'origin',[],P,GP,identity=False)
+        self.assertEqual(result['commits'],0)
+        self.assertEqual(result['paths'],[])
+
     def test_push_approved_ref(self):
         end=self.commit('alice/a.md','new');self.assertEqual(g.check_push(self.r,'origin',[f'refs/heads/main {end} refs/heads/main {self.base}'],P,GP,identity=False)['commits'],1)
     def test_push_wrong_remote(self):
