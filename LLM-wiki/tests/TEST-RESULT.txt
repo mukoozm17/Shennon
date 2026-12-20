@@ -1,0 +1,23 @@
+test_bootstrap_preserves (test_wiki.WikiTests.test_bootstrap_preserves) ... ok
+test_broken_link (test_wiki.WikiTests.test_broken_link) ... ok
+test_committed_not_worktree (test_wiki.WikiTests.test_committed_not_worktree) ... ok
+test_discover (test_wiki.WikiTests.test_discover) ... ok
+test_duplicate (test_wiki.WikiTests.test_duplicate) ... ok
+test_impact (test_wiki.WikiTests.test_impact) ... ok
+test_index (test_wiki.WikiTests.test_index) ... ok
+test_lint (test_wiki.WikiTests.test_lint) ... ok
+test_missing_evidence (test_wiki.WikiTests.test_missing_evidence) ... ok
+test_no_verified (test_wiki.WikiTests.test_no_verified) ... ok
+test_path_escape (test_wiki.WikiTests.test_path_escape) ... ok
+test_publish (test_wiki.WikiTests.test_publish) ... ok
+test_range (test_wiki.WikiTests.test_range) ... ok
+test_symlink (test_wiki.WikiTests.test_symlink) ... ok
+test_tamper (test_wiki.WikiTests.test_tamper) ... ok
+test_unknown (test_wiki.WikiTests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.463s
+
+OK
+
+Smoke: installation preserves existing policy; second install unchanged; student and professional bootstrap/lint passed on synthetic workspace.
