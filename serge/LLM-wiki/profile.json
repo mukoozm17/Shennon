@@ -1,0 +1,60 @@
+{
+  "name": "professional",
+  "version": "0.1.0",
+  "article_types": [
+    "systems",
+    "components",
+    "interfaces",
+    "data",
+    "integrations",
+    "processes",
+    "concepts",
+    "architecture",
+    "questions",
+    "technologies",
+    "decisions",
+    "constraints",
+    "analyses"
+  ],
+  "operations": [
+    "bootstrap",
+    "discover",
+    "ingest",
+    "query",
+    "lint",
+    "update",
+    "publish",
+    "review"
+  ],
+  "required_outputs": [
+    "overview",
+    "architecture",
+    "components",
+    "interfaces",
+    "data",
+    "processes",
+    "glossary",
+    "coverage",
+    "integrations",
+    "component-diagram",
+    "erd",
+    "sequence",
+    "impact",
+    "traceability"
+  ],
+  "review": "independent",
+  "source_read_only": true,
+  "external_publish": false,
+  "extends": "../../LLM-wiki/profiles/educational.json",
+  "required_controls": [
+    "source-census",
+    "component-registry",
+    "data-object-registry",
+    "interface-registry",
+    "coverage-matrix",
+    "claim-traceability",
+    "change-impact",
+    "draft-release-separation"
+  ],
+  "confidentiality": "public repo: configuration and synthetic examples only"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "educational",
+  "version": "0.1.0",
+  "article_types": [
+    "systems",
+    "components",
+    "interfaces",
+    "data",
+    "integrations",
+    "processes",
+    "concepts",
+    "architecture",
+    "questions"
+  ],
+  "operations": [
+    "bootstrap",
+    "discover",
+    "ingest",
+    "query",
+    "lint",
+    "update",
+    "publish",
+    "review"
+  ],
+  "required_outputs": [
+    "overview",
+    "architecture",
+    "components",
+    "interfaces",
+    "data",
+    "processes",
+    "glossary",
+    "coverage"
+  ],
+  "review": "peer-and-instructor",
+  "source_read_only": true,
+  "external_publish": false
+}
