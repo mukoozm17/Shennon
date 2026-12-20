@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "default_deny": true,
+  "student_write": "own-workspace",
+  "administrator_write": "explicit-authorized-scope",
+  "source_read_only": true,
+  "local_binding_is_acl": false,
+  "public_repository": true,
+  "consistency": {
+    "owners_file": ".github/CODEOWNERS",
+    "instructions_file": "AGENTS.md",
+    "skill_root": ".agents/skills",
+    "admin_owner_patterns": [
+      "*",
+      "/.agents/",
+      "/LLM-wiki/",
+      "/access-control/",
+      "/.githooks/",
+      "/.github/",
+      "/AGENTS.md"
+    ]
+  }
+}

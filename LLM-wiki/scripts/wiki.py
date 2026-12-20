@@ -9,7 +9,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-USERS = {'serge', 'mukoozm', 'Nagidotar339', 'magicalseal', 'lawkay143', 'D3n41k_2008'}
+# Participant registry is shared with Git Assistant. No independent workspace list.
+import importlib.util
+_guard_spec = importlib.util.spec_from_file_location('git_assistant_guard', ROOT/'.agents/skills/git-assistant/scripts/git_guard.py')
+_guard = importlib.util.module_from_spec(_guard_spec)
+_guard_spec.loader.exec_module(_guard)
+_PEOPLE, _ACCESS_POLICY, _GIT_POLICY = _guard.load_policy(ROOT)
+_WORKSPACES = {p['participant_id']: p['workspace'] for p in _PEOPLE}
+USERS = set(_WORKSPACES)
 TYPES = {'systems', 'components', 'interfaces', 'data', 'integrations', 'processes', 'concepts', 'technologies', 'decisions', 'constraints', 'analyses', 'questions', 'architecture'}
 STATES = {'VERIFIED', 'INFERRED', 'HYPOTHESIS', 'UNKNOWN', 'CONFLICT', 'STALE'}
 SHA = re.compile(r'[0-9a-f]{40}')
@@ -37,7 +44,7 @@ def inside(root, rel):
 def workspace(name):
     if name not in USERS:
         raise ValueError('unknown workspace')
-    user = inside(ROOT, name)
+    user = inside(ROOT, _WORKSPACES[name])
     if not user.is_dir():
         raise ValueError('workspace does not exist')
     return inside(user, 'LLM-wiki')
@@ -294,6 +301,10 @@ def main():
     p=argparse.ArgumentParser(); p.add_argument('operation',choices=['bootstrap','discover','lint','publish','manifest','publish-check','impact']); p.add_argument('--workspace',required=True,choices=sorted(USERS)); p.add_argument('--source-root',type=Path); p.add_argument('--source',action='append',default=[],metavar='REPO=PATH'); p.add_argument('--commit'); p.add_argument('--old'); p.add_argument('--new'); p.add_argument('--release'); a=p.parse_args()
     try:
         root=workspace(a.workspace); mapping={}
+        if a.operation in {'bootstrap','publish','manifest'}:
+            person=_guard.bound(ROOT,_PEOPLE)
+            if person['role']!='administrator' and person['participant_id']!=a.workspace:
+                raise ValueError('write outside own workspace')
         for v in a.source:
             repo,path=v.split('=',1)
             if repo in mapping: raise ValueError('duplicate repository mapping')

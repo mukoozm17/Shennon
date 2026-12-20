@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+root=$(git rev-parse --show-toplevel)
+exec python3 "$root/.agents/skills/git-assistant/scripts/git_guard.py" --repo "$root" check-push --remote "$1"

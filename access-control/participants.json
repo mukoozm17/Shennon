@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "participants": [
+    {
+      "participant_id": "serge",
+      "github_login": "sergerevadev-boop",
+      "workspace": "serge/",
+      "role": "administrator",
+      "profiles": {
+        "llm-wiki": "professional",
+        "git-assistant": "engineer"
+      },
+      "interaction_mode": "expert"
+    },
+    {
+      "participant_id": "mukoozm",
+      "github_login": "mukoozm",
+      "workspace": "mukoozm/",
+      "role": "student",
+      "profiles": {
+        "llm-wiki": "educational",
+        "git-assistant": "student"
+      },
+      "interaction_mode": "learning"
+    },
+    {
+      "participant_id": "Nagidotar339",
+      "github_login": "Nagidotar339",
+      "workspace": "Nagidotar339/",
+      "role": "student",
+      "profiles": {
+        "llm-wiki": "educational",
+        "git-assistant": "student"
+      },
+      "interaction_mode": "learning"
+    },
+    {
+      "participant_id": "magicalseal",
+      "github_login": "magicalseal",
+      "workspace": "magicalseal/",
+      "role": "student",
+      "profiles": {
+        "llm-wiki": "educational",
+        "git-assistant": "student"
+      },
+      "interaction_mode": "learning"
+    },
+    {
+      "participant_id": "slandy091",
+      "github_login": "slandy091",
+      "workspace": "slandy091/",
+      "role": "student",
+      "profiles": {
+        "llm-wiki": "educational",
+        "git-assistant": "student"
+      },
+      "interaction_mode": "learning"
+    },
+    {
+      "participant_id": "Morkovkakrutoi",
+      "github_login": "Morkovkakrutoi",
+      "workspace": "Morkovkakrutoi/",
+      "role": "student",
+      "profiles": {
+        "llm-wiki": "educational",
+        "git-assistant": "student"
+      },
+      "interaction_mode": "learning"
+    }
+  ]
+}
