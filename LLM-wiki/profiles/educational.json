@@ -1,6 +1,6 @@
 {
   "name": "educational",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "article_types": [
     "systems",
     "components",
@@ -34,5 +34,8 @@
   ],
   "review": "peer-and-instructor",
   "source_read_only": true,
-  "external_publish": false
+  "external_publish": false,
+  "required_artifacts": [
+    "component-diagram.puml"
+  ]
 }

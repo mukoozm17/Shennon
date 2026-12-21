@@ -1,8 +1,3 @@
-# Синхронизация
-Проверить `git remote -v` без разглашения приватных URL, утверждённую origin и `git config --get-all remote.origin.fetch` (ожидается стандартный `+refs/heads/*:refs/remotes/origin/*` либо точный main без redirect). Не менять config автоматически. По запросу `GUARD check-remote`, затем `git fetch origin`, затем `GUARD plan-sync`. Fetch обновляет remote-tracking refs, не рабочие файлы. Все решения по свежему снимку.
-- EQUAL: ничего не менять. AHEAD: сообщить неотправленные commits, не push без запроса.
-- BEHIND, чистый main: `git merge --ff-only refs/remotes/origin/main`, затем status. Не восстанавливать старые чужие файлы.
-- Dirty или незавершённая операция: STOP, сохранить данные, предложить локальный commit только с разрешения.
-- DIVERGED: planner проверяет исходящие локальные коммиты и пересечение путей. Если пересечение — review/conflict, не auto-merge. Если непересекающиеся пути, чистая main и явное подтверждение объединения: показать SHA и scope обеих сторон, `git merge --no-ff --no-commit refs/remotes/origin/main`. Если объединение прошло без конфликта, `GUARD check-commit`, проверить состав merge, затем `git commit --no-edit`. Pre-commit проверяет индекс относительно входящего remote parent и все локальные commits. Не выполнять commit при неуспешном guard. Если Git выдаёт конфликт — остановиться, не удалять merge state, перейти к conflict-workflow. После merge повторно проверить status и исходящую историю перед push. Случай одновременного изменения remote — повторить fetch/план, не force.
-- Не-main: branch-workflow; нет tracking — остановиться и объяснить.
-Не использовать автоматический stash, rebase, reset, clean. Fast-forward не переписывает локальную историю. Merge сохраняет обе истории. Смена branch и интеграция — разные намерения.
+# sync-workflow
+
+Из корня репозитория запусти `python3 .agents/skills/git-assistant/scripts/git_guard.py sync`. Fetch, fast-forward, merge непересекающихся коммитов выполняются по одному запросу. При STOP_PRESERVE_WORK сначала сохрани нужную работу по указанию пользователя; при STOP_OVERLAP_REVIEW покажи пересекающиеся пути. Не сбрасывай историю. При конфликте остановись и разбери его. Sync не отправляет коммиты.

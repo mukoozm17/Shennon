@@ -1,5 +1,3 @@
-# Сохранение работы (Commit)
-1. Проверить identity, AGENTS, status, branch, scope; выяснить, какие изменения относятся к запросу. При чужом staged остановиться. При существующем unrelated staged — не трогать и остановиться, если нельзя точно выделить запрос. Не переснимать частично staged файл без согласования.
-2. Просмотреть `git diff -- <paths>` и `git diff --cached -- <paths>`, untracked отдельно. Не выводить секреты. Проверить качество документации, при Wiki вызвать Lint по актуальным источникам. Не объявлять черновик принятым.
-3. `git add -- <явный список путей>` только разрешённые файлы. Для удаления tracked файла — его точный путь. Не использовать `git add .` или `-A`. `git diff --cached --check`, `git diff --cached --name-status`, `GUARD check-commit`. Проверить, что staged соответствует именно намерению. Если проверка не прошла, оставить данные, объяснить.
-4. `git commit -m "docs: describe authentication component"` (сообщение отражает смысл). Не push. Проверить `git show --stat --oneline HEAD`, status, SHA. Для Learning объяснить, что коммит локален.
+# commit-workflow
+
+Проверь status и diff. Выбери только файлы текущей задачи. Не включай уже staged посторонние изменения. Покажи staged diff, создай commit по запросу. Локальный commit не требует GitHub. Покажи SHA.

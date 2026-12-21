@@ -2,7 +2,6 @@
   "profile": "analyst",
   "default_interaction_mode": "assisted",
   "language": "ru",
-  "permissions": "project-registry-only",
   "force_push": false,
   "auto_push": false,
   "auto_rebase": false

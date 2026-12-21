@@ -49,4 +49,28 @@ class WikiTests(unittest.TestCase):
     def test_committed_not_worktree(self):
         self.claim(); (self.src/'a.py').write_text(''); self.assertEqual(w.lint(self.root,self.src)[0],[])
 
+
+    def test_educational_missing_outputs(self):
+        self.claim();p=w.profile_for('mukoozm');m=w.publish(self.root,'draft-edu',self.src,profile=p)
+        self.assertEqual(m['status'],'DRAFT_INCOMPLETE');self.assertIn('overview',m['missing_outputs'])
+        self.assertEqual(len(list((self.root/'docs/draft-edu').glob('*.md'))),8)
+        self.assertEqual(w.publish_check(self.root,'draft-edu',self.src,profile=p),[])
+        self.assertTrue(w.review_check(self.root,'draft-edu',self.src,profile=p))
+    def test_mark_stale_and_uncovered(self):
+        self.claim();(self.src/'a.py').write_text('def login():\n    return False\n');(self.src/'new.py').write_text('x=1');self.git('add','.');self.git('commit','-qm','change');new=self.git('rev-parse','HEAD').strip()
+        result=w.mark_stale(self.root,self.src,self.sha,new);self.assertIn('new.py',result['uncovered_paths']);self.assertIn('| STALE |',self.article.read_text())
+    def test_educational_type_validation(self):
+        self.claim();self.article.rename(self.root/'wiki/components/old.md');p=self.root/'wiki/decisions/a.md';p.parent.mkdir();p.write_text('# X\nObject-ID: x\n- C-x | VERIFIED | S-1:1-2 | A\n')
+        errors,_=w.lint(self.root,self.src,profile=w.profile_for('mukoozm'));self.assertTrue(any('invalid article type' in e for e in errors))
+    def test_complete_review_record(self):
+        self.claim();profile=w.profile_for('mukoozm')
+        for typ,name in w.CATEGORIES.items():
+            if name not in profile['required_outputs'] or typ=='components':continue
+            p=self.root/'wiki'/typ/'a.md';p.parent.mkdir();p.write_text(f'# X\nObject-ID: {typ}\n- C-{typ} | VERIFIED | S-1:1-2 | Defines login.\n');index=self.root/'wiki/index.md';index.write_text(index.read_text()+f'\n[X]({typ}/a.md)\n')
+        m=w.publish(self.root,'draft-full',self.src,profile=profile);self.assertEqual(m['missing_outputs'],[]);self.assertEqual(m['missing_artifacts'],['component-diagram.puml']);self.assertTrue(w.review_check(self.root,'draft-full',self.src,profile=profile))
+        (self.root/'docs/draft-full/component-diagram.puml').write_text("@startuml\n' C-auth-1\ncomponent Auth\n@enduml\n")
+        m=w.manifest(self.root,'draft-full',self.src,profile=profile);self.assertEqual(m['missing_artifacts'],[])
+        report={'author':'student','reviewer':'teacher','snapshot':m['snapshot'],'files':m['files'],'verdict':'PASS','checked_claims':[c for f in m['files'] for c in f['claims']],'notes':'Synthetic record, not real semantic review.'}
+        w.write_json(self.root/'reports/review-draft-full.json',report);self.assertEqual(w.review_check(self.root,'draft-full',self.src,profile=profile),[]);report['reviewer']='student';w.write_json(self.root/'reports/review-draft-full.json',report);self.assertTrue(w.review_check(self.root,'draft-full',self.src,profile=profile))
+
 if __name__=='__main__': unittest.main()

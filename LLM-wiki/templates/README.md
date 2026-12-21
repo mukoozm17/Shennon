@@ -13,3 +13,5 @@
 - [coverage](coverage.md)
 - [review](review.md)
 - [manifest](publish-manifest.json)
+
+`review-record.json` — запись фактического ревью, проверяемая `review-check`.

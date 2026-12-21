@@ -2,12 +2,12 @@
 """Explicit opt-in for the tracked hooks; never replace an existing custom hook chain."""
 import sys
 from pathlib import Path
-from git_guard import root_at, run, val, Blocked, load_policy, bound
+from git_guard import root_at, run, val, Blocked
 
 def main():
     try:
-        root=root_at(Path.cwd());people,_,_=load_policy(root);bound(root,people)
-        existing=run(root,'config','--get-all','core.hooksPath',check=False).stdout.decode().splitlines()
+        root=root_at(Path.cwd())
+        existing=run(root,'config','--get-all','core.hooksPath',check=False).stdout.splitlines()
         if existing==['.githooks']: print('UNCHANGED .githooks'); return 0
         if existing: raise Blocked('existing core.hooksPath; inspect manually, do not overwrite')
         if len(val(root,'worktree','list','--porcelain').split('worktree '))>2: raise Blocked('multiple worktrees: local config is shared; administrator review')

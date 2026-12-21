@@ -2,7 +2,6 @@
   "profile": "engineer",
   "default_interaction_mode": "expert",
   "language": "ru",
-  "permissions": "project-registry-only",
   "force_push": false,
   "auto_push": false,
   "auto_rebase": false

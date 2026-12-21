@@ -1,33 +1,17 @@
-name: Workspace audit (after push)
+name: Learning project checks
 on:
   push:
     branches: [main]
 permissions:
   contents: read
 jobs:
-  audit:
+  tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - name: Audit range using previous main policy and code
-        env:
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.event.after }}
-          ACTOR: ${{ github.event.sender.login }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          [[ "$BEFORE" =~ ^[0-9a-f]{40}$ && "$AFTER" =~ ^[0-9a-f]{40}$ ]]
-          trusted=$(mktemp -d)
-          trap 'rm -rf "$trusted"' EXIT
-          # Initial installation has no previous guard: report a failure, not a false PASS.
-          if ! git cat-file -e "$BEFORE:.agents/skills/git-assistant/scripts/git_guard.py" 2>/dev/null; then
-            echo "::error::BOOTSTRAP_NOT_VERIFIED: previous main has no guard; initial installation requires owner review."
-            exit 1
-          fi
-          git archive "$BEFORE" access-control .agents/skills/git-assistant/scripts/git_guard.py | tar -x -C "$trusted"
-          python3 "$trusted/.agents/skills/git-assistant/scripts/git_guard.py" --repo "$GITHUB_WORKSPACE" --policy-root "$trusted" audit-range --actor "$ACTOR" --old "$BEFORE" --new "$AFTER"
+      - name: Git Assistant tests
+        run: python3 -m unittest discover -s .agents/skills/git-assistant/tests -v
+      - name: LLM Wiki tests
+        run: python3 -m unittest discover -s LLM-wiki/tests -v

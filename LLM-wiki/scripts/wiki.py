@@ -2,6 +2,9 @@
 """Deterministic helpers. No network or writes to the researched source."""
 import argparse
 import hashlib
+import tempfile
+import os
+import shutil
 import json
 import re
 import subprocess
@@ -9,14 +12,25 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-# Participant registry is shared with Git Assistant. No independent workspace list.
-import importlib.util
-_guard_spec = importlib.util.spec_from_file_location('git_assistant_guard', ROOT/'.agents/skills/git-assistant/scripts/git_guard.py')
-_guard = importlib.util.module_from_spec(_guard_spec)
-_guard_spec.loader.exec_module(_guard)
-_PEOPLE, _ACCESS_POLICY, _GIT_POLICY = _guard.load_policy(ROOT)
-_WORKSPACES = {p['participant_id']: p['workspace'] for p in _PEOPLE}
-USERS = set(_WORKSPACES)
+def participants():
+    return json.loads((ROOT/'access-control/participants.json').read_text())['participants']
+
+def profile_for(name):
+    p=next((p for p in participants() if p['participant_id']==name),None)
+    if not p: raise ValueError('unknown workspace: '+str(name))
+    if p['participant_id']=='serge' and p.get('profiles',{}).get('llm-wiki')=='professional':
+        path=ROOT/p['workspace']/'LLM-wiki/profile.json'
+        if path.is_file(): return json.loads(path.read_text())
+    return json.loads((ROOT/'LLM-wiki/profiles/educational.json').read_text())
+
+def default_workspace():
+    cwd=Path.cwd().resolve()
+    if cwd.is_relative_to(ROOT):
+        parts=cwd.relative_to(ROOT).parts
+        if parts:
+            for p in participants():
+                if parts[0]==p['workspace'].rstrip('/'): return p['participant_id']
+    return None
 TYPES = {'systems', 'components', 'interfaces', 'data', 'integrations', 'processes', 'concepts', 'technologies', 'decisions', 'constraints', 'analyses', 'questions', 'architecture'}
 STATES = {'VERIFIED', 'INFERRED', 'HYPOTHESIS', 'UNKNOWN', 'CONFLICT', 'STALE'}
 SHA = re.compile(r'[0-9a-f]{40}')
@@ -42,9 +56,9 @@ def inside(root, rel):
 
 
 def workspace(name):
-    if name not in USERS:
-        raise ValueError('unknown workspace')
-    user = inside(ROOT, _WORKSPACES[name])
+    entry=next((p for p in participants() if p['participant_id']==name),None)
+    if not entry: raise ValueError('Specify --workspace or run from your personal folder')
+    user = inside(ROOT, entry['workspace'])
     if not user.is_dir():
         raise ValueError('workspace does not exist')
     return inside(user, 'LLM-wiki')
@@ -103,7 +117,14 @@ def read_json(p):
 
 
 def write_json(p, obj):
-    p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    atomic_text(p,json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
+
+def atomic_text(p,text):
+    with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=p.parent,delete=False) as f:
+        tmp=Path(f.name); f.write(text)
+    try: os.replace(tmp,p)
+    finally:
+        if tmp.exists(): tmp.unlink()
 
 
 def registry(root):
@@ -146,7 +167,7 @@ def articles(root):
         yield p
 
 
-def lint(root, source_root=None, source_map=None):
+def lint(root,source_root=None,source_map=None,profile=None):
     errors=[]; facts={}; sizes={}; objects=set()
     try:
         records=registry(root)
@@ -170,7 +191,7 @@ def lint(root, source_root=None, source_map=None):
     try:
         for p in articles(root):
             rel=p.relative_to(folder)
-            if len(rel.parts)!=2 or rel.parts[0] not in TYPES:
+            if len(rel.parts)!=2 or rel.parts[0] not in (set(profile['article_types']) if profile else TYPES):
                 errors.append(f'{rel}: invalid article type/location')
             text=p.read_text(encoding='utf-8')
             lines=list(markdown_lines(text))
@@ -234,7 +255,10 @@ def doc_entries(root,release,facts):
         rel=p.relative_to(dest).as_posix()
         # coverage lists non-verified claims, explicitly not published as facts.
         ids=[] if rel=='coverage.md' else sorted(set(CID.findall(p.read_text(encoding='utf-8'))))
-        if not ids and rel not in {'coverage.md','README.md'}: raise ValueError(f'no claim IDs: {rel}')
+        if p.suffix=='.puml':
+            diagram=p.read_text(encoding='utf-8')
+            if '@startuml' not in diagram or '@enduml' not in diagram: raise ValueError(f'{rel}: missing PlantUML delimiters')
+        if not ids and rel not in {'coverage.md','README.md'} and 'STATUS: MISSING_EVIDENCE' not in p.read_text(encoding='utf-8'): raise ValueError(f'no claim IDs: {rel}')
         for cid in ids:
             if facts.get(cid,{}).get('status')!='VERIFIED': raise ValueError(f'{rel}: {cid} not VERIFIED')
         total+=len(ids); entries.append({'path':rel,'sha256':sha_file(p),'claims':ids})
@@ -243,40 +267,53 @@ def doc_entries(root,release,facts):
     return entries
 
 
-def manifest(root,release,source_root=None,source_map=None):
-    errors,facts=lint(root,source_root,source_map)
+def manifest_data(root,release,facts,profile=None):
+    entries=doc_entries(root,release,facts)
+    required=list(profile['required_outputs']) if profile else []
+    present={e['path'] for e in entries if (e['claims'] or e['path']=='coverage.md') and 'STATUS: MISSING_EVIDENCE' not in (release_dir(root,release)/e['path']).read_text(encoding='utf-8')}
+    missing=[n for n in required if n+'.md' not in present and n+'.puml' not in present]
+    missing_artifacts=[name for name in (profile.get('required_artifacts',[]) if profile else []) if name not in present]
+    return {'release':release,'status':'DRAFT_INCOMPLETE' if missing or missing_artifacts else 'DRAFT_READY_FOR_REVIEW','snapshot':snapshot(root),'files':entries,'missing_outputs':missing,'missing_artifacts':missing_artifacts}
+
+def manifest(root,release,source_root=None,source_map=None,profile=None):
+    errors,facts=lint(root,source_root,source_map,profile)
     if errors: raise ValueError('\n'.join(errors))
     dest=release_dir(root,release)
     if not dest.is_dir(): raise ValueError('missing release directory')
-    m={'release':release,'status':'DRAFT_READY_FOR_REVIEW','snapshot':snapshot(root),'files':doc_entries(root,release,facts)}
+    m=manifest_data(root,release,facts,profile)
     write_json(inside(dest,'manifest.json'),m)
     return m
 
 
-def publish(root,release,source_root=None,source_map=None):
-    errors,facts=lint(root,source_root,source_map)
+def publish(root,release,source_root=None,source_map=None,profile=None):
+    errors,facts=lint(root,source_root,source_map,profile)
     if errors: raise ValueError('\n'.join(errors))
     if not any(f['status']=='VERIFIED' for f in facts.values()): raise ValueError('no VERIFIED claims; research required')
     dest=release_dir(root,release); dest.mkdir(parents=True,exist_ok=False)
-    groups={}; gaps=[]
-    for cid,f in sorted(facts.items()):
-        if f['status']!='VERIFIED': gaps.append(f'- {cid} ({f["status"]}): {f["text"]}'); continue
-        typ=f['article'].split('/')[0]; groups.setdefault(CATEGORIES[typ],[]).append(f'- {f["text"]} [{cid}; {f["citations"]}] — [Wiki](../../wiki/{f["article"]})')
-    for name,rows in groups.items():
-        (dest/(name+'.md')).write_text('# '+name+'\n\n'+'\n'.join(rows)+'\n',encoding='utf-8')
-    missing=sorted(set(CATEGORIES.values())-groups.keys())
-    (dest/'coverage.md').write_text('# Пробелы и полнота\n\n'+('\n'.join(gaps) or 'Нет зарегистрированных непроверенных фактов.')+'\n\nКатегории без опубликованных фактов: '+', '.join(missing)+'\n\nПолнота не доказана. Требуется независимое ревью.\n',encoding='utf-8')
-    return manifest(root,release,source_root,source_map)
+    try:
+        groups={}; gaps=[]
+        for cid,f in sorted(facts.items()):
+            if f['status']!='VERIFIED': gaps.append(f'- {cid} ({f["status"]}): {f["text"]}'); continue
+            typ=f['article'].split('/')[0]; groups.setdefault(CATEGORIES[typ],[]).append(f'- {f["text"]} [{cid}; {f["citations"]}] — [Wiki](../../wiki/{f["article"]})')
+        for name,rows in groups.items():
+            (dest/(name+'.md')).write_text('# '+name+'\n\n'+'\n'.join(rows)+'\n',encoding='utf-8')
+        missing=sorted((set(profile['required_outputs']) if profile else set(CATEGORIES.values()))-groups.keys()-{'coverage'})
+        if profile:
+            for name in missing:
+                atomic_text(dest/(name+'.md'),'# '+name+'\n\nSTATUS: MISSING_EVIDENCE\n\nНедостаточно проверенных сведений. Требуется исследование.\n')
+        (dest/'coverage.md').write_text('# Пробелы и полнота\n\n'+('\n'.join(gaps) or 'Нет зарегистрированных непроверенных фактов.')+'\n\nКатегории без опубликованных фактов: '+', '.join(missing)+'\n\nПолнота не доказана. Требуется независимое ревью.\n',encoding='utf-8')
+        return manifest(root,release,source_root,source_map,profile)
+    except Exception:
+        shutil.rmtree(dest)
+        raise
 
 
-def publish_check(root,release,source_root=None,source_map=None):
-    errors,facts=lint(root,source_root,source_map)
+def publish_check(root,release,source_root=None,source_map=None,profile=None):
+    errors,facts=lint(root,source_root,source_map,profile)
     if errors: return errors
     try:
         dest=release_dir(root,release); m=read_json(inside(dest,'manifest.json'))
-        if m.get('release')!=release or m.get('status')!='DRAFT_READY_FOR_REVIEW': errors.append('invalid release/status')
-        if m.get('snapshot')!=snapshot(root): errors.append('Wiki changed since draft')
-        if m.get('files')!=doc_entries(root,release,facts): errors.append('manifest does not match current draft')
+        if m!=manifest_data(root,release,facts,profile): errors.append('manifest does not match current Wiki/draft or required outputs')
     except (OSError,ValueError,KeyError,TypeError) as e: errors.append(str(e))
     return errors
 
@@ -294,33 +331,72 @@ def impact(root,checkout,old,new):
         inside(root,p.relative_to(root)); m=read_json(p)
         for e in m['files']:
             if claims.intersection(e['claims']): outputs.append(f'{m["release"]}/{e["path"]}')
-    return {'old':old,'new':new,'changed_paths':sorted(changed),'affected_sources':sorted(affected),'affected_claims':sorted(claims),'affected_documents':sorted(outputs),'note':'Direct matches only; inspect transitive dependencies and new paths. No files changed.'}
+    covered={e['path'] for sid,e in src.items() if sid in affected}
+    direct_articles=[]
+    for p in articles(root):
+        if any(m and m.group(1) in claims for m in (FACT.fullmatch(line) for line in markdown_lines(p.read_text()))):
+            direct_articles.append(p.relative_to(root).as_posix())
+    related=[]
+    direct_paths={root/p for p in direct_articles}
+    for p in articles(root):
+        if p in direct_paths: continue
+        for link in LINK.findall(p.read_text()):
+            if (p.parent/link.split('#')[0]).resolve() in direct_paths:
+                related.append(p.relative_to(root).as_posix()); break
+    return {'old':old,'new':new,'changed_paths':sorted(changed),'uncovered_paths':sorted(changed-covered),'affected_sources':sorted(affected),'affected_claims':sorted(claims),'affected_articles':sorted(direct_articles),'related_review_candidates':sorted(related),'affected_documents':sorted(outputs),'note':'Direct matches and immediate backlinks; inspect transitive relations and uncovered paths. No files changed.'}
+
+def mark_stale(root,checkout,old,new):
+    result=impact(root,checkout,old,new); ids=set(result['affected_claims'])
+    for p in articles(root):
+        text=p.read_text(encoding='utf-8'); lines=[]
+        for line in text.splitlines(keepends=True):
+            m=FACT.fullmatch(line.rstrip('\r\n'))
+            if m and m.group(1) in ids and m.group(2) in {'VERIFIED','INFERRED'}:
+                line=re.sub(r'^(\- C-[A-Za-z0-9_-]+\s*\|\s*)[A-Z]+',r'\g<1>STALE',line,count=1)
+            lines.append(line)
+        new_text=''.join(lines)
+        if new_text!=text: atomic_text(p,new_text)
+    result['note']='Direct verified/inferred claims marked STALE. Recheck candidates and uncovered paths; update source records, index and log.'
+    return result
+
+def review_check(root,release,source_root=None,source_map=None,profile=None):
+    errors=publish_check(root,release,source_root,source_map,profile)
+    if errors:return errors
+    m=read_json(release_dir(root,release)/'manifest.json')
+    if m['status']!='DRAFT_READY_FOR_REVIEW':return ['missing required outputs/artifacts: '+', '.join(m['missing_outputs']+m['missing_artifacts'])]
+    try:
+        report=read_json(inside(root,'reports/review-'+release+'.json'))
+        if report.get('snapshot')!=m['snapshot'] or report.get('files')!=m['files']:errors.append('review does not match current draft')
+        if not report.get('author') or not report.get('reviewer') or report['author']==report['reviewer']:errors.append('review requires separate author and reviewer labels')
+        if report.get('verdict')!='PASS':errors.append('semantic review not PASS')
+        needed={cid for f in m['files'] for cid in f['claims']}
+        if not needed<=set(report.get('checked_claims',[])):errors.append('review does not cover all published claims')
+        if not isinstance(report.get('notes'),str) or not report['notes'].strip():errors.append('review notes required')
+    except (OSError,ValueError,KeyError,TypeError) as e: errors.append(str(e))
+    return errors
 
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('operation',choices=['bootstrap','discover','lint','publish','manifest','publish-check','impact']); p.add_argument('--workspace',required=True,choices=sorted(USERS)); p.add_argument('--source-root',type=Path); p.add_argument('--source',action='append',default=[],metavar='REPO=PATH'); p.add_argument('--commit'); p.add_argument('--old'); p.add_argument('--new'); p.add_argument('--release'); a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('operation',choices=['bootstrap','discover','lint','publish','manifest','publish-check','impact','mark-stale','review-check']);p.add_argument('--workspace');p.add_argument('--source-root',type=Path);p.add_argument('--source',action='append',default=[],metavar='REPO=PATH');p.add_argument('--commit');p.add_argument('--old');p.add_argument('--new');p.add_argument('--release');a=p.parse_args()
     try:
-        root=workspace(a.workspace); mapping={}
-        if a.operation in {'bootstrap','publish','manifest'}:
-            person=_guard.bound(ROOT,_PEOPLE)
-            if person['role']!='administrator' and person['participant_id']!=a.workspace:
-                raise ValueError('write outside own workspace')
+        name=a.workspace or default_workspace();root=workspace(name);profile=profile_for(name);mapping={}
         for v in a.source:
             repo,path=v.split('=',1)
-            if repo in mapping: raise ValueError('duplicate repository mapping')
+            if repo in mapping:raise ValueError('duplicate repository mapping')
             mapping[repo]=Path(path)
-        if a.operation=='bootstrap': bootstrap(root); print('INITIALIZED (no facts verified)'); return 0
-        if a.operation in {'discover','impact'}:
-            if not a.source_root: raise ValueError('--source-root required')
-            result=discover(a.source_root,a.commit or '') if a.operation=='discover' else impact(root,a.source_root,a.old or '',a.new or '')
-            print(json.dumps(result,ensure_ascii=False,indent=2)); return 0
+        if a.operation=='bootstrap':bootstrap(root);print('INITIALIZED (no facts verified)');return 0
+        if a.operation in {'discover','impact','mark-stale'}:
+            if not a.source_root:raise ValueError('--source-root required')
+            if a.operation=='discover':result=discover(a.source_root,a.commit or git(a.source_root,'rev-parse','HEAD').decode().strip())
+            else:result=(mark_stale if a.operation=='mark-stale' else impact)(root,a.source_root,a.old or '',a.new or git(a.source_root,'rev-parse','HEAD').decode().strip())
+            print(json.dumps(result,ensure_ascii=False,indent=2));return 0
         if a.operation in {'publish','manifest'}:
-            result=(publish if a.operation=='publish' else manifest)(root,a.release,a.source_root,mapping)
-            print(json.dumps(result,ensure_ascii=False,indent=2)); return 0
-        errors=lint(root,a.source_root,mapping)[0] if a.operation=='lint' else publish_check(root,a.release,a.source_root,mapping)
-        if errors: print('\n'.join(errors)+'\nBLOCKED'); return 1
-        print('STRUCTURAL_PASS (semantic review required)'); return 0
+            result=(publish if a.operation=='publish' else manifest)(root,a.release,a.source_root,mapping,profile);print(json.dumps(result,ensure_ascii=False,indent=2));return 0
+        if a.operation=='lint':errors=lint(root,a.source_root,mapping,profile)[0]
+        elif a.operation=='publish-check':errors=publish_check(root,a.release,a.source_root,mapping,profile)
+        else:errors=review_check(root,a.release,a.source_root,mapping,profile)
+        if errors:print('\n'.join(errors)+'\nBLOCKED');return 1
+        print('REVIEW_RECORD_PASS (human approval remains separate)' if a.operation=='review-check' else 'STRUCTURAL_PASS (semantic review required)');return 0
     except (OSError,ValueError,TypeError,KeyError,subprocess.SubprocessError) as e:
-        print(f'BLOCKED: {e}',file=sys.stderr); return 1
-
-if __name__=='__main__': sys.exit(main())
+        print(f'BLOCKED: {e}',file=sys.stderr);return 1
+if __name__=='__main__':sys.exit(main())

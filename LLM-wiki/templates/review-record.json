@@ -1,0 +1,9 @@
+{
+  "author": "<автор>",
+  "reviewer": "<другой проверяющий>",
+  "verdict": "BLOCKED",
+  "snapshot": "<из manifest.json>",
+  "files": [],
+  "checked_claims": [],
+  "notes": "<доказательства, дефекты, результат проверки UML и полноты>"
+}

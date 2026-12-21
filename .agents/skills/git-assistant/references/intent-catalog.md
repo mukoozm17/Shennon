@@ -9,7 +9,7 @@
 | COMMIT | Сохрани мою работу | commit-workflow, без push |
 | PUSH | Отправь сохранённую работу | push-workflow, не stage незапрошенные файлы |
 | SYNC | Получи последние изменения | sync-workflow, fetch и безопасная интеграция |
-| INITIALIZE | Подключи меня к проекту | clone/bind по student-guide, без угадывания аккаунта |
+| INITIALIZE | Подключи меня к проекту | clone по student-guide; локальная привязка не требуется |
 | RESTORE | Верни версию файла | recovery-workflow |
 | RECOVER | Я потерял документ | recovery-workflow, сначала чтение |
 | BRANCH_CREATE | Хочу попробовать другой вариант | branch-workflow |
