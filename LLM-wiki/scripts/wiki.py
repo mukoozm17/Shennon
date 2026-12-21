@@ -2,6 +2,7 @@
 """Deterministic helpers. No network or writes to the researched source."""
 import argparse
 import hashlib
+from urllib.parse import unquote, urlsplit
 import tempfile
 import os
 import shutil
@@ -78,10 +79,12 @@ def git(root, *args):
 
 
 def commit_sha(root, ref):
-    if not SHA.fullmatch(ref):
-        raise ValueError('full 40-character Git commit SHA required')
-    git(root, 'cat-file', '-e', ref+'^{commit}')
-    return ref
+    if not ref or ref.startswith('-') or any(c in ref for c in '\n\r\0'):
+        raise ValueError('invalid Git revision')
+    result = git(root, 'rev-parse', '--verify', '--end-of-options', ref + '^{commit}').decode().strip()
+    if not SHA.fullmatch(result):
+        raise ValueError('revision did not resolve to a commit')
+    return result
 
 
 def source_text(root, commit, path):
@@ -93,7 +96,7 @@ def source_text(root, commit, path):
 
 
 def discover(root, commit):
-    commit_sha(root, commit)
+    commit = commit_sha(root, commit)
     rows=[]
     for rec in git(root, 'ls-tree', '-r', '-l', '-z', commit).split(b'\0'):
         if not rec:
@@ -142,6 +145,24 @@ def registry(root):
     return out
 
 
+def register_source(root, checkout, repo, path, revision='HEAD'):
+    if not repo or not repo.strip() or not path or path.startswith('/') or '..' in Path(path).parts or '\n' in path or '\0' in path:
+        raise ValueError('invalid repository or source path')
+    commit = commit_sha(checkout, revision)
+    source_text(checkout, commit, path)
+    records = registry(root)
+    for entry in records.values():
+        if (entry['repo'], entry['commit'], entry['path']) == (repo, commit, path):
+            return entry
+    number = 1
+    while f'S-{number}' in records:
+        number += 1
+    entry = {'id': f'S-{number}', 'repo': repo, 'commit': commit, 'path': path}
+    records[entry['id']] = entry
+    write_json(inside(root, 'wiki/sources.json'), {'sources': list(records.values())})
+    return entry
+
+
 def markdown_lines(text):
     fence=None
     for line in text.splitlines():
@@ -165,6 +186,61 @@ def articles(root):
         inside(root,rel)
         if p.parent==folder and p.name in {'index.md','log.md'}: continue
         yield p
+
+
+def check_links(root, paths):
+    errors = []
+    for path in paths:
+        lines = list(markdown_lines(path.read_text(encoding='utf-8')))
+        definitions = {}
+        definition_pattern = re.compile(r'^ {0,3}\[([^]]+)\]:\s*(?:<([^>]+)>|(\S+))')
+        inline_pattern = re.compile(r'!?\[[^]\n]*\]\(\s*(?:<([^>]+)>|([^\s)]+))(?:\s+["\'][^"\']*["\'])?\s*\)')
+        reference_pattern = re.compile(r'!?\[([^]\n]+)\]\[([^]\n]*)\]')
+        for line in lines:
+            match = definition_pattern.match(line)
+            if match:
+                definitions[' '.join(match.group(1).lower().split())] = match.group(2) or match.group(3)
+        for line in lines:
+            if definition_pattern.match(line):
+                continue
+            inline_matches = list(inline_pattern.finditer(line))
+            reference_matches = list(reference_pattern.finditer(line))
+            links = [match.group(1) or match.group(2) for match in inline_matches]
+            for match in reference_matches:
+                label = ' '.join((match.group(2) or match.group(1)).lower().split())
+                if label not in definitions:
+                    errors.append(f'{path.relative_to(root)}: undefined reference {label}')
+                else:
+                    links.append(definitions[label])
+            masked = list(line)
+            for match in inline_matches + reference_matches:
+                masked[match.start():match.end()] = ' ' * (match.end() - match.start())
+            for match in re.finditer(r'!?\[([^]\n]+)\]', ''.join(masked)):
+                label = ' '.join(match.group(1).lower().split())
+                if label in definitions:
+                    links.append(definitions[label])
+            for link in links:
+                parsed = urlsplit(link)
+                if parsed.scheme or parsed.netloc:
+                    continue
+                target = (path.parent / unquote(parsed.path)).resolve() if parsed.path else path.resolve()
+                if not target.is_relative_to(root.resolve()) or not target.is_file():
+                    errors.append(f'{path.relative_to(root)}: broken/escaping link {link}')
+                    continue
+                if parsed.fragment and target.suffix.lower() == '.md':
+                    anchors = set()
+                    counts = {}
+                    for source_line in markdown_lines(target.read_text(encoding='utf-8')):
+                        anchors.update(re.findall(r'<(?:a|span)\b[^>]*(?:id|name)=["\']([^"\']+)', source_line, re.I))
+                        heading = re.match(r'^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$', source_line)
+                        if heading:
+                            name = re.sub(r'[^\w\- ]', '', heading.group(1).lower()).replace(' ', '-')
+                            count = counts.get(name, 0)
+                            counts[name] = count + 1
+                            anchors.add(name if count == 0 else f'{name}-{count}')
+                    if unquote(parsed.fragment) not in anchors:
+                        errors.append(f'{path.relative_to(root)}: broken anchor {link}')
+    return errors
 
 
 def lint(root,source_root=None,source_map=None,profile=None):
@@ -219,14 +295,7 @@ def lint(root,source_root=None,source_map=None,profile=None):
                     sid,a,b=match.groups()
                     if sid not in sizes or not 1<=int(a)<=int(b)<=sizes.get(sid,0): errors.append(f'{cid}: unresolved evidence {c}')
             if not count: errors.append(f'{rel}: no claims')
-        for p in sorted(folder.rglob('*.md')):
-            inside(root,p.relative_to(root))
-            for line in markdown_lines(p.read_text(encoding='utf-8')):
-                for link in LINK.findall(line):
-                    link=link.split('#',1)[0]
-                    if not link or '://' in link or link.startswith('mailto:'): continue
-                    target=(p.parent/link).resolve()
-                    if not target.is_relative_to(root.resolve()) or not target.exists(): errors.append(f'{p.relative_to(root)}: broken/escaping link {link}')
+        errors.extend(check_links(root, sorted(folder.rglob('*.md'))))
     except (OSError,ValueError,TypeError) as e: errors.append(str(e))
     return errors,facts
 
@@ -248,13 +317,19 @@ def release_dir(root,release):
 
 def doc_entries(root,release,facts):
     dest=release_dir(root,release); entries=[]; total=0
+    errors = check_links(root, sorted(dest.rglob('*.md')))
+    if errors: raise ValueError('\n'.join(errors))
     for p in sorted(dest.rglob('*')):
         inside(dest,p.relative_to(dest))
         if p.is_dir() or p.name=='manifest.json': continue
-        if p.suffix not in {'.md','.puml'}: raise ValueError(f'unsupported output: {p.name}; retain text/PlantUML sources in release')
+        if p.suffix not in {'.md','.mmd','.puml'}: raise ValueError(f'unsupported output: {p.name}; retain Markdown or diagram sources in release')
         rel=p.relative_to(dest).as_posix()
         # coverage lists non-verified claims, explicitly not published as facts.
         ids=[] if rel=='coverage.md' else sorted(set(CID.findall(p.read_text(encoding='utf-8'))))
+        if p.suffix=='.mmd':
+            diagram=p.read_text(encoding='utf-8')
+            if not re.search(r'(?m)^\s*(?:flowchart|graph)\s+(?:TB|TD|BT|RL|LR)\b', diagram):
+                raise ValueError(f'{rel}: missing Mermaid flowchart declaration')
         if p.suffix=='.puml':
             diagram=p.read_text(encoding='utf-8')
             if '@startuml' not in diagram or '@enduml' not in diagram: raise ValueError(f'{rel}: missing PlantUML delimiters')
@@ -271,8 +346,20 @@ def manifest_data(root,release,facts,profile=None):
     entries=doc_entries(root,release,facts)
     required=list(profile['required_outputs']) if profile else []
     present={e['path'] for e in entries if (e['claims'] or e['path']=='coverage.md') and 'STATUS: MISSING_EVIDENCE' not in (release_dir(root,release)/e['path']).read_text(encoding='utf-8')}
-    missing=[n for n in required if n+'.md' not in present and n+'.puml' not in present]
+    coverage = release_dir(root,release)/'coverage.md'
+    if coverage.exists() and not any(line.strip() and not line.lstrip().startswith('#') for line in markdown_lines(coverage.read_text(encoding='utf-8'))):
+        present.discard('coverage.md')
+    missing=[n for n in required if n+'.md' not in present and n+'.mmd' not in present and n+'.puml' not in present]
     missing_artifacts=[name for name in (profile.get('required_artifacts',[]) if profile else []) if name not in present]
+    if profile and 'component-diagram.mmd' in profile.get('required_artifacts', []):
+        diagram = release_dir(root,release)/'component-diagram.mmd'
+        architecture = release_dir(root,release)/'architecture.md'
+        if diagram.is_file() and architecture.is_file():
+            blocks = re.findall(r'(?ms)^ {0,3}```mermaid\s*\n(.*?)^ {0,3}```\s*$', architecture.read_text(encoding='utf-8'))
+            if not any(block.strip() == diagram.read_text(encoding='utf-8').strip() for block in blocks):
+                missing_artifacts.append('architecture.md:embedded-mermaid')
+        elif 'component-diagram.mmd' not in missing_artifacts:
+            missing_artifacts.append('architecture.md:embedded-mermaid')
     return {'release':release,'status':'DRAFT_INCOMPLETE' if missing or missing_artifacts else 'DRAFT_READY_FOR_REVIEW','snapshot':snapshot(root),'files':entries,'missing_outputs':missing,'missing_artifacts':missing_artifacts}
 
 def manifest(root,release,source_root=None,source_map=None,profile=None):
@@ -319,7 +406,7 @@ def publish_check(root,release,source_root=None,source_map=None,profile=None):
 
 
 def impact(root,checkout,old,new):
-    commit_sha(checkout,old); commit_sha(checkout,new)
+    old = commit_sha(checkout, old); new = commit_sha(checkout, new)
     changed={p.decode('utf-8') for p in git(checkout,'diff','--no-renames','--name-only','-z',old,new).split(b'\0') if p}
     src=registry(root); affected={sid for sid,e in src.items() if e['commit']==old and e['path'] in changed}; claims=set()
     for p in articles(root):
@@ -377,7 +464,7 @@ def review_check(root,release,source_root=None,source_map=None,profile=None):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('operation',choices=['bootstrap','discover','lint','publish','manifest','publish-check','impact','mark-stale','review-check']);p.add_argument('--workspace');p.add_argument('--source-root',type=Path);p.add_argument('--source',action='append',default=[],metavar='REPO=PATH');p.add_argument('--commit');p.add_argument('--old');p.add_argument('--new');p.add_argument('--release');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('operation',choices=['bootstrap','discover','register-source','lint','publish','manifest','publish-check','impact','mark-stale','review-check']);p.add_argument('--workspace');p.add_argument('--source-root',type=Path);p.add_argument('--source',action='append',default=[],metavar='REPO=PATH');p.add_argument('--commit');p.add_argument('--repo');p.add_argument('--path');p.add_argument('--old');p.add_argument('--new');p.add_argument('--release');a=p.parse_args()
     try:
         name=a.workspace or default_workspace();root=workspace(name);profile=profile_for(name);mapping={}
         for v in a.source:
@@ -385,6 +472,10 @@ def main():
             if repo in mapping:raise ValueError('duplicate repository mapping')
             mapping[repo]=Path(path)
         if a.operation=='bootstrap':bootstrap(root);print('INITIALIZED (no facts verified)');return 0
+        if a.operation == 'register-source':
+            if not a.source_root or not a.repo or not a.path: raise ValueError('--source-root, --repo and --path required')
+            result = register_source(root, a.source_root, a.repo, a.path, a.commit or 'HEAD')
+            print(json.dumps(result, ensure_ascii=False, indent=2)); return 0
         if a.operation in {'discover','impact','mark-stale'}:
             if not a.source_root:raise ValueError('--source-root required')
             if a.operation=='discover':result=discover(a.source_root,a.commit or git(a.source_root,'rev-parse','HEAD').decode().strip())
@@ -396,7 +487,12 @@ def main():
         elif a.operation=='publish-check':errors=publish_check(root,a.release,a.source_root,mapping,profile)
         else:errors=review_check(root,a.release,a.source_root,mapping,profile)
         if errors:print('\n'.join(errors)+'\nBLOCKED');return 1
-        print('REVIEW_RECORD_PASS (human approval remains separate)' if a.operation=='review-check' else 'STRUCTURAL_PASS (semantic review required)');return 0
+        if a.operation == 'publish-check':
+            status = read_json(release_dir(root, a.release)/'manifest.json')['status']
+            print(f'STRUCTURAL_PASS; {status} (semantic review required)')
+        else:
+            print('REVIEW_RECORD_PASS (human approval remains separate)' if a.operation=='review-check' else 'STRUCTURAL_PASS (semantic review required)')
+        return 0
     except (OSError,ValueError,TypeError,KeyError,subprocess.SubprocessError) as e:
         print(f'BLOCKED: {e}',file=sys.stderr);return 1
 if __name__=='__main__':sys.exit(main())

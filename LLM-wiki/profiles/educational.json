@@ -36,6 +36,6 @@
   "source_read_only": true,
   "external_publish": false,
   "required_artifacts": [
-    "component-diagram.puml"
+    "component-diagram.mmd"
   ]
 }
