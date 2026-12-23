@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "id": "S-1",
+      "repo": "https://github.com/sentriz/gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "README.md"
+    },
+    {
+      "id": "S-2",
+      "repo": "https://github.com/sentriz/gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "cmd/gonic/gonic.go"
+    },
+    {
+      "id": "S-3",
+      "repo": "https://github.com/sentriz/gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "db/db.go"
+    }
+  ]
+}
