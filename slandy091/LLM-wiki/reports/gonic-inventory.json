@@ -1,0 +1,2099 @@
+{
+  "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 74,
+      "blob": "1d3f12246948244cab0cbc1fb44ec434bfc59e9a",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/CONTRIBUTING.md",
+      "bytes": 373,
+      "blob": "bfc7bec3959be362d7b6be697be81b3c9e32fbc7",
+      "kind": "documentation",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/FUNDING.yml",
+      "bytes": 18,
+      "blob": "28de30ca8c11597174a3ae609974996e7d093331",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug-or-issue.md",
+      "bytes": 229,
+      "blob": "20e1c895316eeaab2c059a93cdc7367f4e0e9575",
+      "kind": "documentation",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "bytes": 470,
+      "blob": "cf4acd1189d5ce42d0d997e2207783ce3df89572",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/logo.png",
+      "bytes": 242310,
+      "blob": "7fb4b94ee37cd7111276ffe4b4de8227df2081c8",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "bytes": 125,
+      "blob": "637c17565e51f6f6a991f378a843b308b248fccc",
+      "kind": "documentation",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/scrot_1.png",
+      "bytes": 86965,
+      "blob": "c852e6e5dd07635624fc5ee95cdd40166e3845ab",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/scrot_2.png",
+      "bytes": 30802,
+      "blob": "c9fe4800681daf463fb9c2fab75878475627fb10",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/scrot_3.png",
+      "bytes": 22270,
+      "blob": "4bf0f2cf7dc532adf18a9a782ba0e09e3110da34",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/scrot_4.png",
+      "bytes": 22664,
+      "blob": "637feafcc5715294c12aa446120fba47ab11d31c",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/scrot_5.png",
+      "bytes": 22711,
+      "blob": "a14e06dd85ccc9a38d527e9a6288721e1fdea81d",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/nightly-release.yaml",
+      "bytes": 2916,
+      "blob": "a22f9940ab60d3b8665ed30dce77c8d71cce6f47",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/release.yaml",
+      "bytes": 4038,
+      "blob": "c2479ee44bc6b66f4a74c29b4d66bfd561f2a606",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/test.yaml",
+      "bytes": 514,
+      "blob": "d1949421ae4b251fdb83ea572f9633b9d6131db7",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 129,
+      "blob": "56e6d40323d249fb6158a7af42529ce4aca211b2",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": ".golangci.yml",
+      "bytes": 2208,
+      "blob": "207828d4e3d17232111e41cbd82a0369ab1ecb78",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 71573,
+      "blob": "cd6ff956aab5a403057f24f73ee2a6f0aa601d70",
+      "kind": "documentation",
+      "mode": "100644"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 968,
+      "blob": "134a65619eb2672ac601905d722a3389933e3291",
+      "kind": "configuration",
+      "mode": "100644"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 35149,
+      "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "MAINTAINERS",
+      "bytes": 30,
+      "blob": "ad6e3133adfae4391b09fd2dbe65628237ef2346",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 20993,
+      "blob": "8ca1be3d6aca895bc8d72d5d4e1c9cc455884e94",
+      "kind": "documentation",
+      "mode": "100644"
+    },
+    {
+      "path": "cache/cache.go",
+      "bytes": 1690,
+      "blob": "60f46f17d27639b70cf9b07cea5d5aa1dd9b28db",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "cmd/gonic/default.pgo",
+      "bytes": 41465,
+      "blob": "7847c4f0dce7448813fcc6629b817d74d267c3f2",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "cmd/gonic/gonic.go",
+      "bytes": 18684,
+      "blob": "1a2c938c77448697aab2ac7479ae813df5b61d64",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "contrib/config",
+      "bytes": 3530,
+      "blob": "f50ed64479f696d122b786f1692d1651246e6349",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "contrib/gonic.service",
+      "bytes": 278,
+      "blob": "7a4e4324b5194c22e90eee02dd296799204c2f9a",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "contrib/gonic.sysusers",
+      "bytes": 34,
+      "blob": "1fef6bac9c134819cc78985b18746253c0276d47",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "contrib/gonic.tmpfiles",
+      "bytes": 39,
+      "blob": "2dd59cb86cd1c595a228903431c82eaa1344cea0",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "db/db.go",
+      "bytes": 26163,
+      "blob": "8c6811de57c234208f8d751540e5c6900004c8af",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "db/db_test.go",
+      "bytes": 1969,
+      "blob": "63feb6254007e94f777e36eb87dd603cbaee81ef",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "db/migrations.go",
+      "bytes": 34614,
+      "blob": "572082b2ddd787acc0a0abf2264659f2801ba7fe",
+      "kind": "data",
+      "mode": "100644"
+    },
+    {
+      "path": "db/migrations_old_models.go",
+      "bytes": 2690,
+      "blob": "e4c00e76ff1a66e5885c9170fcd7e3bc172e9211",
+      "kind": "data",
+      "mode": "100644"
+    },
+    {
+      "path": "deps/deps.go",
+      "bytes": 494,
+      "blob": "8995bc2ab828924c5c293c27057d7e423e26d760",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "deps/deps_nowasm.go",
+      "bytes": 464,
+      "blob": "013eed3a28ab68b607f58a45a858fbe022ddd6bc",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "fileutil/fileutil.go",
+      "bytes": 2177,
+      "blob": "b2e37d3efc2d2a798137fc499d0f2567b4f67f07",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "fileutil/fileutil_test.go",
+      "bytes": 2215,
+      "blob": "80c38e33327cc0fc7891723362d6a4b1b1103cd9",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "go.mod",
+      "bytes": 1948,
+      "blob": "0b29220fad78923ef6eefb3981e69487be2ffd09",
+      "kind": "configuration",
+      "mode": "100644"
+    },
+    {
+      "path": "go.sum",
+      "bytes": 13710,
+      "blob": "073d103e8a07ca14685fffea1cb815da6c0625e1",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "handlerutil/handlerutil.go",
+      "bytes": 3177,
+      "blob": "d44a5dd98e12cda450b93a74589d0d93a15fb9a8",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "handlerutil/handlerutil_test.go",
+      "bytes": 1262,
+      "blob": "22293efe8885ea256f2459d49d07a48312b56a5d",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "imageutil/imageutil.go",
+      "bytes": 1540,
+      "blob": "2c97c6f813463e34812413d6885c90a9c3d2b615",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "imageutil/imageutil_test.go",
+      "bytes": 1357,
+      "blob": "0a8a1b45959f5fd53f8169c8020020a36e3efb12",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "infocache/albuminfocache/albuminfocache.go",
+      "bytes": 3965,
+      "blob": "54afdcae23352fb9affd74b62da3522938e32881",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "infocache/artistinfocache/artistinfocache.go",
+      "bytes": 8275,
+      "blob": "7e81f389f4db0da4070eeca6e1a20adbf53cbe99",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "infocache/artistinfocache/artistinfocache_test.go",
+      "bytes": 1493,
+      "blob": "1e28bc86ff2e623f942a2c0426df47f4deeb9e81",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "jukebox/jukebox.go",
+      "bytes": 9438,
+      "blob": "3acbefcb5bcb6dea2e0b719d408d727f6f4e0345",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "jukebox/jukebox_test.go",
+      "bytes": 5459,
+      "blob": "fffe883e0544d226ff46e6993e4c29d9ca200e06",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "jukebox/testdata/10s.mp3",
+      "bytes": 102984,
+      "blob": "af09ea836bdafdc8898332104829a55712358ecb",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "jukebox/testdata/5s.mp3",
+      "bytes": 57120,
+      "blob": "27ba33552b52f8c1dcd878af242cc928bfadc7f8",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "jukebox/testdata/tr_0.mp3",
+      "bytes": 6,
+      "blob": "3d55f165253356892f0484a289b91f26d33b8771",
+      "kind": "test",
+      "mode": "120000"
+    },
+    {
+      "path": "jukebox/testdata/tr_1.mp3",
+      "bytes": 6,
+      "blob": "3d55f165253356892f0484a289b91f26d33b8771",
+      "kind": "test",
+      "mode": "120000"
+    },
+    {
+      "path": "jukebox/testdata/tr_2.mp3",
+      "bytes": 6,
+      "blob": "3d55f165253356892f0484a289b91f26d33b8771",
+      "kind": "test",
+      "mode": "120000"
+    },
+    {
+      "path": "jukebox/testdata/tr_3.mp3",
+      "bytes": 6,
+      "blob": "3d55f165253356892f0484a289b91f26d33b8771",
+      "kind": "test",
+      "mode": "120000"
+    },
+    {
+      "path": "jukebox/testdata/tr_4.mp3",
+      "bytes": 6,
+      "blob": "3d55f165253356892f0484a289b91f26d33b8771",
+      "kind": "test",
+      "mode": "120000"
+    },
+    {
+      "path": "jukebox/testdata/tr_5.mp3",
+      "bytes": 6,
+      "blob": "3d55f165253356892f0484a289b91f26d33b8771",
+      "kind": "test",
+      "mode": "120000"
+    },
+    {
+      "path": "jukebox/testdata/tr_6.mp3",
+      "bytes": 6,
+      "blob": "3d55f165253356892f0484a289b91f26d33b8771",
+      "kind": "test",
+      "mode": "120000"
+    },
+    {
+      "path": "jukebox/testdata/tr_7.mp3",
+      "bytes": 6,
+      "blob": "3d55f165253356892f0484a289b91f26d33b8771",
+      "kind": "test",
+      "mode": "120000"
+    },
+    {
+      "path": "jukebox/testdata/tr_8.mp3",
+      "bytes": 6,
+      "blob": "3d55f165253356892f0484a289b91f26d33b8771",
+      "kind": "test",
+      "mode": "120000"
+    },
+    {
+      "path": "jukebox/testdata/tr_9.mp3",
+      "bytes": 6,
+      "blob": "3d55f165253356892f0484a289b91f26d33b8771",
+      "kind": "test",
+      "mode": "120000"
+    },
+    {
+      "path": "lastfm/client.go",
+      "bytes": 10854,
+      "blob": "61c4644e39686de63c241a60df081e75b520b661",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "lastfm/client_test.go",
+      "bytes": 15653,
+      "blob": "da912b762250d1ec2689375befc01fe1cd48eb01",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "lastfm/mockclient/artist_get_info_response.xml",
+      "bytes": 1204,
+      "blob": "d059e10d5ce8c2b7e22f230104143a452a2fa41a",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "lastfm/mockclient/artist_get_similar_response.xml",
+      "bytes": 946,
+      "blob": "fab3044f2e1870c726df424e77dfb49a039974bb",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "lastfm/mockclient/artist_get_top_tracks_response.xml",
+      "bytes": 1513,
+      "blob": "e4b23d7181a77c15dd23c715ddca9b197b212629",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "lastfm/mockclient/get_session_response.xml",
+      "bytes": 136,
+      "blob": "d882dac0d192463bef20771f6e1341e203a0a992",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "lastfm/mockclient/mockclient.go",
+      "bytes": 949,
+      "blob": "593e6566d54db90293f8a157b9c87f2e08bbd8c8",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "lastfm/mockclient/track_get_similar_response.xml",
+      "bytes": 1562,
+      "blob": "f13b0ad092ad463f87753308d345ee455056344f",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "lastfm/model.go",
+      "bytes": 5189,
+      "blob": "9a04d46af90373c4b66787ab3503b16bb550495b",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "listenbrainz/listenbrainz.go",
+      "bytes": 3144,
+      "blob": "5400184db0c8add72e62421fb2d2d50768d36e17",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "listenbrainz/listenbrainz_test.go",
+      "bytes": 3504,
+      "blob": "644f32e773bb4428a1ec423d11c90eb6d3d3c5cb",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "listenbrainz/model.go",
+      "bytes": 1025,
+      "blob": "072740470dd023705508bb264ee15e3886bbbcc0",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "listenbrainz/testdata/submit_listens_request.json",
+      "bytes": 614,
+      "blob": "c69c2d0fe47002e0c679b34e224992728c5ad40e",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "mockfs/mockfs.go",
+      "bytes": 9228,
+      "blob": "90d99e7cf7c26a616791c2d880e826a1b98191f7",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "musicbrainz/musicbrainz.go",
+      "bytes": 3611,
+      "blob": "c209ed4ea5f0753a91ea6f9628262d1948e89f1c",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "playlist/playlist.go",
+      "bytes": 7050,
+      "blob": "74b94eba79ca945773b7a2f056b32de0e40b21c6",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "playlist/playlist_test.go",
+      "bytes": 2075,
+      "blob": "0dae5a14740abe2f0103062b36aeee31e91edd80",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "podcast/podcast.go",
+      "bytes": 16668,
+      "blob": "8c2bc5cffa20d21a303fd4f21fc592ea3623d304",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "podcast/podcast_test.go",
+      "bytes": 2204,
+      "blob": "8af9c038ac43c43e38eeb24b3a79c7261aaff1df",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "podcast/testdata/rss.new",
+      "bytes": 6199,
+      "blob": "086207a68847ab5fa670c2a000cdc754e2c2bb36",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "scanner/scanner.go",
+      "bytes": 34507,
+      "blob": "ae58bc51d6f968f68d057411cafd555ea706d46a",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "scanner/scanner_benchmark_test.go",
+      "bytes": 476,
+      "blob": "787910b25b605f970840c3285ad23b9605f9d018",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "scanner/scanner_fuzz_test.go",
+      "bytes": 1875,
+      "blob": "8b6eb96bfa6d3c81de93959bbc5c585bcb1b04b5",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "scanner/scanner_test.go",
+      "bytes": 47988,
+      "blob": "c37104780b2012f3bab92bf8073fa55b07293610",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "scrobble/scrobble.go",
+      "bytes": 470,
+      "blob": "6c53763fb5cd0dd44f854920a58889c384d26bbd",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/adminui.go",
+      "bytes": 527,
+      "blob": "ee60b59af7df8e8886dfd5d7826d14c457563b87",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/components.tmpl",
+      "bytes": 14763,
+      "blob": "937829e3c7285e415549b82d1abbe3c009b70c40",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/pages/change_avatar.tmpl",
+      "bytes": 1040,
+      "blob": "d661b33f4b12722f52dfcd0b2856e30ce85cee43",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/pages/change_password.tmpl",
+      "bytes": 613,
+      "blob": "91d035ad16cf8c62f543e15b0b9d69d6189ccc38",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/pages/change_username.tmpl",
+      "bytes": 509,
+      "blob": "1970a9f4e907885f3dab1528e7640cc0bafe0cc0",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/pages/create_user.tmpl",
+      "bytes": 613,
+      "blob": "a97b674f0efcd31b25b1adf07dccdc5b76646735",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/pages/delete_user.tmpl",
+      "bytes": 476,
+      "blob": "df670e4b12b8e442044fec4a9e494bf2e59fe5e8",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/pages/home.tmpl",
+      "bytes": 13232,
+      "blob": "8feba72905348e04c96027e54fee4df3f75a24e1",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/pages/login.tmpl",
+      "bytes": 593,
+      "blob": "1ad92532908f7967fa61a8fd92803018f8fa4f9f",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/pages/not_found.tmpl",
+      "bytes": 94,
+      "blob": "fff88ddbb82d0cd628b4a041d9abb3f6f75c5648",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/pages/update_lastfm_api_key.tmpl",
+      "bytes": 1482,
+      "blob": "4b579c6477f7b28e65b508dae8f37d4f5daf8b15",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/static/favicon.ico",
+      "bytes": 4286,
+      "blob": "ead952b4340ab1bd5fa242ee19d692b256695ae5",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/static/gonic-dark.png",
+      "bytes": 350660,
+      "blob": "9d905d0ded5e5577911101eadc0d8777836a5061",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/static/gonic.png",
+      "bytes": 241695,
+      "blob": "0acadc2eb5cdce6f5b61df6d538c6f587a3252a4",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/static/inconsolata-v31-latin-500.woff",
+      "bytes": 20000,
+      "blob": "3221f5fcdd0d1c7b6a810b38416f84411bf9a815",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/static/inconsolata-v31-latin-500.woff2",
+      "bytes": 16488,
+      "blob": "26b61e9d5d8c7241aa509e2ec7a6851f6708aa99",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/static/inconsolata-v31-latin-600.woff",
+      "bytes": 20004,
+      "blob": "0ff280a345727dab23754d9d17b42b081f8c48ae",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/static/inconsolata-v31-latin-600.woff2",
+      "bytes": 16396,
+      "blob": "7e7f92719deedd0f8e286704ae1a8b46399a8141",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/static/main.js",
+      "bytes": 148,
+      "blob": "e108539cebfb5e3787a34d8e461101db1b1f686c",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/static/style.css",
+      "bytes": 13653,
+      "blob": "4b3d5a73c5c06be0758632a7addd26dbf9ac5db5",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/adminui/style.css",
+      "bytes": 1397,
+      "blob": "5726c25e17528f5de4ce3daf6c2f09d5ec5ada46",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/ctrl.go",
+      "bytes": 12832,
+      "blob": "3bf15093f655cc172f33e1248d8c8bbb8e608522",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/handlers.go",
+      "bytes": 22992,
+      "blob": "5f9da6198477bd51afcb50a094ac289155544db2",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/handlers_raw.go",
+      "bytes": 1698,
+      "blob": "c9e437f80225e2ddc5b06b8b383d3288b306e05e",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrladmin/handlers_test.go",
+      "bytes": 4510,
+      "blob": "c9c0eca18e9c15e2957eec09809e2fd1fd371e63",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/ctrl.go",
+      "bytes": 12030,
+      "blob": "050ce583ab007f6174e15e612f0d126f3ac9a509",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/ctrl_test.go",
+      "bytes": 21173,
+      "blob": "d03493412f34a55795e80390ca2aae892613f8d5",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_bookmark.go",
+      "bytes": 3238,
+      "blob": "a4da7a59372b88b7d55b7ebe56779c74c08d5978",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_bookmark_test.go",
+      "bytes": 1629,
+      "blob": "25b1207162394a0bdd8f08fbf7a4d10a3185f70b",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_by_folder.go",
+      "bytes": 11333,
+      "blob": "0323fae62fe2730863589a11995101451f290d10",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_by_folder_test.go",
+      "bytes": 4314,
+      "blob": "4c1679afd75d00620f0909e35db0871bfc3f3886",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_by_tags.go",
+      "bytes": 34267,
+      "blob": "7c20fe63fa1c015cad0136caf54046a30ed1f581",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_by_tags_test.go",
+      "bytes": 7410,
+      "blob": "1e638915431769f8dbc670ee2d44df86c9cf53d2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_common.go",
+      "bytes": 25431,
+      "blob": "72b933b5ed882f2caa9e5b0c2e587999abbd0ad9",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_common_test.go",
+      "bytes": 4716,
+      "blob": "6bbb6ed16c8a149ac4bb38301e40ff4b7398b22c",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_internet_radio.go",
+      "bytes": 3810,
+      "blob": "0d03eec5ec19262cfcafa550015d825e16ed85ee",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_internet_radio_test.go",
+      "bytes": 4494,
+      "blob": "142901803fbb10d5b066bd6311deae42cc640040",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_mutations_test.go",
+      "bytes": 1626,
+      "blob": "0aad2df104ae0497a2846913df3d4adc186e3875",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_playlist.go",
+      "bytes": 8915,
+      "blob": "54439811ec7de2c1866a0ef9ce7fa20f9dfbc2f4",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_playlist_test.go",
+      "bytes": 7727,
+      "blob": "bd3d8b3e815b61156099b11753a1639999a2945c",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_podcast.go",
+      "bytes": 3956,
+      "blob": "4e8a0631a166e08c8da6f0af78e5bf7818bcc149",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_raw.go",
+      "bytes": 15824,
+      "blob": "4d4bbff0ab183d37480a70a72d23f56851a157e2",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_raw_test.go",
+      "bytes": 2197,
+      "blob": "dcd4c1b9a248fef70d21035df567b5e16d38fe6e",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_transcode_extension.go",
+      "bytes": 16143,
+      "blob": "3901dbad35c354b5870f34d61ccd76ed60422938",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/handlers_transcode_extension_test.go",
+      "bytes": 22684,
+      "blob": "36327b577a249030324d2d460152777389eeae33",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/params/params.go",
+      "bytes": 8516,
+      "blob": "0fe78e6a5067817ea3055dc07b7fd29b08aef108",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/spec/construct_by_folder.go",
+      "bytes": 8084,
+      "blob": "8c6b83bc662f6b7de9265e60bc75c5e4e21fd927",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/spec/construct_by_tags.go",
+      "bytes": 8782,
+      "blob": "c7f8575ed23e822ef204425aa58f2d26e276a29f",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/spec/construct_internet_radio.go",
+      "bytes": 487,
+      "blob": "8933eb096f4eb845a932e49a8b0ff9f0f7c05779",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/spec/construct_podcast.go",
+      "bytes": 1231,
+      "blob": "88e916489597f25c30d1e50e05c63a1396794a68",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/spec/queries.go",
+      "bytes": 7062,
+      "blob": "6b8aff0c100a4d5ca73946186009191f83ed9fd5",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/spec/spec.go",
+      "bytes": 31353,
+      "blob": "a0fd392559f4fb85b6f5caa0301c31822a88544a",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/specid/ids.go",
+      "bytes": 2241,
+      "blob": "cb5dea6e3eb68612eb32ad22dfec3efdb37d051b",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/specid/ids_test.go",
+      "bytes": 965,
+      "blob": "2841b68dd64db72058596740bd7cb475dbddfcdf",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/specidpaths/specidpaths.go",
+      "bytes": 3357,
+      "blob": "660673c4134a08c0f6a0a182d5ca72051aea97f2",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/audio/10s.flac",
+      "bytes": 463002,
+      "blob": "9726144733d414c9475d48ed4b6300700223f05e",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/audio/5s.flac",
+      "bytes": 236420,
+      "blob": "75b894ecdcdea98e0a10f45d925f1f61865f3444",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_create_or_update_playlist_after_create",
+      "bytes": 412,
+      "blob": "ea95d2c402c7a03830a56cf1059c6d69ae744918",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_delete_playlist_after_delete",
+      "bytes": 196,
+      "blob": "415ab4879f3263f1cf19bea5f24603a7b4a43b1a",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_album_aa_starred_rated",
+      "bytes": 5561,
+      "blob": "9c9bc30c38d4de7438fb0f1224ae1a4822605c7c",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_album_ab_dsub_no_contributors",
+      "bytes": 4204,
+      "blob": "fb1876029e70bd8bef27e86b538ee286b734c8a6",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_album_ab_multi_disc_contributors",
+      "bytes": 6772,
+      "blob": "96ef715124a29d9386392d370aa5bf67c97bf678",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_album_collab_credit_as",
+      "bytes": 2499,
+      "blob": "466a6c247ed52099986aa700128d0fc502cf32e2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_album_empty_zero_tracks",
+      "bytes": 813,
+      "blob": "4c0f8b84a4ceba0a8b068e7d742de33f2932fa2f",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_album_split_multi_no_credit",
+      "bytes": 2446,
+      "blob": "9006f2ab82ba8180f8c8fd20d38111f50d0516c5",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_album_va_compilation",
+      "bytes": 3579,
+      "blob": "20af4720af0d163690b0731a823dacf5575b3a91",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_info_two_album_aa",
+      "bytes": 332,
+      "blob": "ba059fa2c81039c409bbb426624281db7242b5c4",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_alpha_artist",
+      "bytes": 7313,
+      "blob": "e50509e43fb7ba88c879cbf74fdf7cc4274d7098",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_alpha_artist_folder_0",
+      "bytes": 5775,
+      "blob": "00126331174439ff0ade2ecb9dd8e36cdcf1afa5",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_alpha_artist_folder_1",
+      "bytes": 1737,
+      "blob": "9c7b258833125a751a9aed45f2afc2e50a5d3b80",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_alpha_name",
+      "bytes": 7313,
+      "blob": "ba9be25a2d8a74266e1529af385bc21f57ea2637",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_by_genre_jazz",
+      "bytes": 953,
+      "blob": "66311faa96b2f9266b27f57c606b17492910cb46",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_by_genre_rock",
+      "bytes": 4319,
+      "blob": "2b08bf998addc9a2797ce0e5501bc68c1b8d508d",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_by_year",
+      "bytes": 3607,
+      "blob": "ae05f3b6a27583e48bb09a00f64cb56f2cb2ff06",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_by_year_inverted",
+      "bytes": 3607,
+      "blob": "ae05f3b6a27583e48bb09a00f64cb56f2cb2ff06",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_frequent",
+      "bytes": 2023,
+      "blob": "26b08ce86472576534cbe4dd5496085f97a8b9fa",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_highest_admin",
+      "bytes": 1132,
+      "blob": "c5b704e0c887ad421b411d1b2d576f3eec3cb06b",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_highest_alt",
+      "bytes": 1097,
+      "blob": "228029da4f4c51cdb8a5dedf911fe876d9815572",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_newest",
+      "bytes": 7313,
+      "blob": "c2701c1b08940bef9df27bbb4de65c1b021036aa",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_random",
+      "bytes": 7313,
+      "blob": "48c9d2dd4f61e6f80d87eac15812b0c29a856dc8",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_recent",
+      "bytes": 2023,
+      "blob": "753bd74810bec2a1afb4f1ad7ec76c5c67842a3c",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_starred_admin",
+      "bytes": 1943,
+      "blob": "0d2b7b6091effc075b8938f1229e8aca24ee8049",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_starred_alt",
+      "bytes": 998,
+      "blob": "958221689a24b738a32a4959598bde24d77a8cdf",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_alpha_artist",
+      "bytes": 9084,
+      "blob": "3d571be1dad4e034b24504082c023b9690ed04f4",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_alpha_artist_folder_0",
+      "bytes": 7253,
+      "blob": "7bb8d3db4dffb9830448377ae223a4541a697e90",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_alpha_artist_folder_1",
+      "bytes": 2031,
+      "blob": "0b91c275ccc30c641ad00b1b3a725f23a84ae85d",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_alpha_name",
+      "bytes": 9084,
+      "blob": "48fc1aee6b7f309ca0e08d9e4dbe03f73dfda6c7",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_by_genre_jazz",
+      "bytes": 1142,
+      "blob": "0de1aa913303a581d0a7ae62d4ac14c0ee5e54b2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_by_genre_rock",
+      "bytes": 5367,
+      "blob": "6a95a140121d41d60c8b453852d0b990b3bb9230",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_by_year",
+      "bytes": 4624,
+      "blob": "10c183114d5cae6e1a28b2361bdb2886fa4b3554",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_by_year_inverted",
+      "bytes": 4624,
+      "blob": "10c183114d5cae6e1a28b2361bdb2886fa4b3554",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_frequent",
+      "bytes": 2654,
+      "blob": "00f9b799480bec646055fa4e1a37d498a98189d9",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_highest_admin",
+      "bytes": 1291,
+      "blob": "a782506aed58b848a7971a88597c126e2293395d",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_highest_alt",
+      "bytes": 1570,
+      "blob": "fa8c2f6b4ed89f1b25254f096fc137a75c24e1e4",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_newest",
+      "bytes": 9084,
+      "blob": "173bad9e30f2be33f9df3a44db14b1bf418a178a",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_random",
+      "bytes": 9084,
+      "blob": "69c443d34398c2154aa0204c9c48d934ddaa510b",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_recent",
+      "bytes": 2654,
+      "blob": "a615ee406bddd32b36e8cf2de6de047a5c3f4bc1",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_starred_admin",
+      "bytes": 2316,
+      "blob": "eb24bbe052c9ea66c3ddf14d354e4847df4a345e",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_starred_alt",
+      "bytes": 1187,
+      "blob": "f0f96a06986f0917e2d8e71b1eb772a6d1924404",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_two_unknown_type",
+      "bytes": 259,
+      "blob": "f21720ae5fc11ad18edfc459f1ef34881c9502c2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_album_list_unknown_type",
+      "bytes": 259,
+      "blob": "f21720ae5fc11ad18edfc459f1ef34881c9502c2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_artist_artist_a_multi_role",
+      "bytes": 6617,
+      "blob": "336e7bd150bff44f123bef64e5314bc5f69cc9f5",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_artist_artist_b",
+      "bytes": 4274,
+      "blob": "9c5b4d6e9b412867ac0d88ab156152ab0d6691db",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_artist_artist_c_unicode",
+      "bytes": 1270,
+      "blob": "bf44cc0e06dd311a0c6fa586d2d2eec5386d9d0f",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_artist_artist_x_track_only",
+      "bytes": 1309,
+      "blob": "3c1047c514229b671c78de95c6d79db4cf82e4dc",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_artist_info_stub",
+      "bytes": 149,
+      "blob": "ab01d704697ca0d47b018de5bc7a62e3a3cb66d2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_artist_info_two_artist_a",
+      "bytes": 873,
+      "blob": "82d25cab21804c403c695aaf70229822cd9bd5e8",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_artist_info_two_artist_a_incl_not_present",
+      "bytes": 1066,
+      "blob": "9df298db2d2ca6420f10781de7f159db2c01ae88",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_artists_music_folder_0",
+      "bytes": 1324,
+      "blob": "e62ddb3b10867bae8b8c4efda1a17c159651a61f",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_artists_music_folder_1",
+      "bytes": 1090,
+      "blob": "c9122f731510aa917da1495e4bdd0e92bf60fc17",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_artists_no_args",
+      "bytes": 1673,
+      "blob": "397754e09d98f056ba1760df7dd879fd31fa4e59",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_bookmarks_admin_after_create",
+      "bytes": 3734,
+      "blob": "278c7c41c8a919c9b6cafc1aae76a9bc63930f21",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_bookmarks_admin_after_delete",
+      "bytes": 196,
+      "blob": "7a1d7fafc16b86b507a5db0b0e27df92db684f92",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_bookmarks_admin_after_update",
+      "bytes": 3730,
+      "blob": "2d054a88a0ab6c5e1c4c86e47e67b01e80708e2f",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_bookmarks_alt_after_admin_delete",
+      "bytes": 1801,
+      "blob": "1cdba98a09eb8cc54db0da154954633841190ee9",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_bookmarks_alt_after_create",
+      "bytes": 1801,
+      "blob": "1cdba98a09eb8cc54db0da154954633841190ee9",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_bookmarks_empty",
+      "bytes": 196,
+      "blob": "7a1d7fafc16b86b507a5db0b0e27df92db684f92",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_genres_all",
+      "bytes": 495,
+      "blob": "476805c5ffc8ff58b564fae5fc9808aa9fef87f1",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_indexes_music_folder_0",
+      "bytes": 1580,
+      "blob": "fcc28c9d288373b5cd02274849118aa5cce16611",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_indexes_music_folder_1",
+      "bytes": 844,
+      "blob": "522fe86ccb098a96086fc4adbcc75beea6e42a4c",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_indexes_no_args",
+      "bytes": 2096,
+      "blob": "27e46c68e19fac852d6df5a6e31f4abd525d13b0",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_music_directory_album_aa_jamstash",
+      "bytes": 4484,
+      "blob": "85da3519143db7fcfaf12d446989bf3be9d7f73f",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_music_directory_album_aa_leaf",
+      "bytes": 4487,
+      "blob": "2390cb62938323c7dcad09591b81a10e847e0340",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_music_directory_album_va_compilation",
+      "bytes": 2621,
+      "blob": "2924f6467c9a904fbe941951af8a40797168434a",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_music_directory_artist_a_folder",
+      "bytes": 2718,
+      "blob": "82da3fda44e76285538e7a9433e0a84d5803178d",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_now_playing_empty",
+      "bytes": 194,
+      "blob": "95860990edc98a09bbb9cefd9e63534d32d857e4",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_now_playing_recent_plays",
+      "bytes": 4737,
+      "blob": "4e5979bc8a3836d6d605e66c7ec65b0e99c16645",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_playlist_shared",
+      "bytes": 485,
+      "blob": "23cbd5b24701fe1796313909d32fd9d451bda34a",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_playlists_admin",
+      "bytes": 574,
+      "blob": "79dd24e58a3b2e6366c2dc808dadc8ede5183abe",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_playlists_alt_sees_public",
+      "bytes": 574,
+      "blob": "79dd24e58a3b2e6366c2dc808dadc8ede5183abe",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_songs_by_genre_jazz",
+      "bytes": 4253,
+      "blob": "cc591ae965c089df212b813589e7dec555b46000",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_songs_by_genre_missing",
+      "bytes": 195,
+      "blob": "a9c8dbf6fb946fc5a2bad7300fcc7081466e44d9",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_songs_by_genre_pop",
+      "bytes": 10071,
+      "blob": "da00dbc34a2690237b5653b6b36e20422354eccd",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_songs_by_genre_rock",
+      "bytes": 10092,
+      "blob": "e69f8b2a8240880bd1c45c73a194f8b90880e150",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_songs_by_genre_rock_folder_1",
+      "bytes": 2767,
+      "blob": "7c470c863fd1fb024db24fd68b7b8250f1354499",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_songs_by_genre_rock_folder_1_page",
+      "bytes": 1501,
+      "blob": "952117171c6a0d57a13bb52b64d48daf3ff3ccf7",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_songs_by_genre_rock_page",
+      "bytes": 4739,
+      "blob": "79495e5d4f6f4858d40882bf3398e67c699e5f0c",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_starred_admin",
+      "bytes": 4238,
+      "blob": "4d00561173836875fe983c45442c293c2c38a928",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_starred_admin_folder_0",
+      "bytes": 4238,
+      "blob": "4d00561173836875fe983c45442c293c2c38a928",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_starred_admin_folder_1",
+      "bytes": 168,
+      "blob": "c47e96bdcc79ebdf7325b9074fc5e62987d6b263",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_starred_alt",
+      "bytes": 1016,
+      "blob": "609ec7896a019dba040848642c61d5a81641bd49",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_starred_two_admin",
+      "bytes": 5815,
+      "blob": "f1b6351ce8591c27256a9ac768a05c7752d8d00d",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_starred_two_admin_folder_0",
+      "bytes": 5815,
+      "blob": "81e4a7cc4686d1ab22de2d8d8937b41c0d8badad",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_starred_two_admin_folder_1",
+      "bytes": 577,
+      "blob": "c3b35762a0efa7c18bf06148d8e03246aed6e307",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_get_starred_two_alt",
+      "bytes": 1504,
+      "blob": "2193cca00b854d4c9d54946eee16a519ba921609",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_after_bad_creates",
+      "bytes": 182,
+      "blob": "e0ad032d63c449fe2c0aabb39a740fca7ba5a0a9",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_after_delete_missing",
+      "bytes": 629,
+      "blob": "eaee457b731b59e16b6181635e2b679dd0cb042d",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_after_delete_station1",
+      "bytes": 412,
+      "blob": "61ca30ecd76ecffd4dca066470ed57a3a60bc665",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_after_delete_station2",
+      "bytes": 182,
+      "blob": "e0ad032d63c449fe2c0aabb39a740fca7ba5a0a9",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_after_drop_homepage",
+      "bytes": 629,
+      "blob": "eaee457b731b59e16b6181635e2b679dd0cb042d",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_after_initial_adds",
+      "bytes": 592,
+      "blob": "0254e5a0cc2e114a1db0ba8504dbfce066fc3bcb",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_after_not_admin_attempts",
+      "bytes": 604,
+      "blob": "7e91e0add48c3f85ae1f60cc422225bcf324693e",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_after_replace_station1",
+      "bytes": 619,
+      "blob": "cc77833ca5b480c22b200bf8b2a9ecf0b9017bfe",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_after_update_homepage",
+      "bytes": 604,
+      "blob": "7e91e0add48c3f85ae1f60cc422225bcf324693e",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_create_bad_homepage",
+      "bytes": 284,
+      "blob": "859f4c151fb1394039e9b84c9b9b101b8748aa5f",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_create_bad_stream",
+      "bytes": 282,
+      "blob": "c780bbd403a40b8f3705f98d54dc63424b21eef3",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_create_no_name",
+      "bytes": 249,
+      "blob": "a11e4be7e006d5fc923d3603b273c44fd7a79e95",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_create_no_params",
+      "bytes": 255,
+      "blob": "eeac98e551f0cec599ecda2c4f5100d4bf6fcb27",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_create_no_stream_url",
+      "bytes": 255,
+      "blob": "eeac98e551f0cec599ecda2c4f5100d4bf6fcb27",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_create_not_admin",
+      "bytes": 227,
+      "blob": "d69f4942b82ec57b30d3dfbeefc34b251634a049",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_create_station1",
+      "bytes": 149,
+      "blob": "ab01d704697ca0d47b018de5bc7a62e3a3cb66d2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_create_station2_no_homepage",
+      "bytes": 149,
+      "blob": "ab01d704697ca0d47b018de5bc7a62e3a3cb66d2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_delete_missing",
+      "bytes": 243,
+      "blob": "e628091e2c03fb2a39d059c270e44a496dc2a3e5",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_delete_not_admin",
+      "bytes": 227,
+      "blob": "d69f4942b82ec57b30d3dfbeefc34b251634a049",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_delete_station1",
+      "bytes": 149,
+      "blob": "ab01d704697ca0d47b018de5bc7a62e3a3cb66d2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_delete_station2",
+      "bytes": 149,
+      "blob": "ab01d704697ca0d47b018de5bc7a62e3a3cb66d2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_drop_station2_homepage",
+      "bytes": 149,
+      "blob": "ab01d704697ca0d47b018de5bc7a62e3a3cb66d2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_initial_empty",
+      "bytes": 182,
+      "blob": "e0ad032d63c449fe2c0aabb39a740fca7ba5a0a9",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_replace_station1",
+      "bytes": 149,
+      "blob": "ab01d704697ca0d47b018de5bc7a62e3a3cb66d2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_update_homepage_only_rejected",
+      "bytes": 255,
+      "blob": "eeac98e551f0cec599ecda2c4f5100d4bf6fcb27",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_update_not_admin",
+      "bytes": 227,
+      "blob": "d69f4942b82ec57b30d3dfbeefc34b251634a049",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_internet_radio_update_station2_full",
+      "bytes": 149,
+      "blob": "ab01d704697ca0d47b018de5bc7a62e3a3cb66d2",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_album",
+      "bytes": 8142,
+      "blob": "c10b74e1aab1c667d4633a1049f846b4116297c9",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_album_folder_1",
+      "bytes": 1089,
+      "blob": "9acc952241abb271a583a386f67d0a4a3bbd2417",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_artist",
+      "bytes": 3933,
+      "blob": "b89e4cec0a2ee430834cc5887ff163935ae0ef55",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_artist_a_folder_0",
+      "bytes": 582,
+      "blob": "e7be4197d587f6dd346c47fd298ef0afc1133f89",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_artist_folder_1",
+      "bytes": 3438,
+      "blob": "a374d9544ed3f13490656f36a24354e5a08042fc",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_artist_page",
+      "bytes": 3323,
+      "blob": "50ce367e386290ba69d2fc44f0ba8fe9c9f982bb",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_empty_all",
+      "bytes": 34558,
+      "blob": "7a09633c201ab40bf65bd93a025d8b7f540f8a69",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_prefix_albu",
+      "bytes": 7367,
+      "blob": "19ebdaa02f31f4d45c8a13ef7d6973603b1fc035",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_prefix_artist",
+      "bytes": 3701,
+      "blob": "6abf4c923e53ae87a23c49ce30484133708f9d17",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_track",
+      "bytes": 9517,
+      "blob": "9e66a5088e85ac94c9447f581a23fa64910511b9",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_track_and_album_artist",
+      "bytes": 1775,
+      "blob": "a9c3514f209a8303eaef92885a3761d53f7d0987",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_track_and_album_artist_folder_0",
+      "bytes": 451,
+      "blob": "aca4746a2b97ecc77bc76215d49aa9da019a9ac4",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_track_and_album_artist_folder_1",
+      "bytes": 1502,
+      "blob": "ed1afefa21f197ea79369d249b5d2048a6c613ba",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_track_artist",
+      "bytes": 1502,
+      "blob": "3bdffa3d72de43c5783722921112cfe8519772cd",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_three_q_uuid_album",
+      "bytes": 1294,
+      "blob": "c172a0b307448dcde998c57b1c238b19a68a0a4c",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_two_q_album",
+      "bytes": 8201,
+      "blob": "fab9b90c60068f8e9ad307326e1248a3d18ab658",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_two_q_album_folder_1",
+      "bytes": 985,
+      "blob": "0a6f8d572c989d47b2de7f7a4a4bc75353ed905f",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_two_q_artist",
+      "bytes": 616,
+      "blob": "bc22ce71821a49019b5eca5e2a21905405752690",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_two_q_empty_all",
+      "bytes": 24885,
+      "blob": "62dc3ad02f4a715427abb07b187579ba9308f47f",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_two_q_prefix_albu",
+      "bytes": 7576,
+      "blob": "8c7b474985f1b34a8895d85acc2f8d91276e34b3",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_two_q_prefix_album_a",
+      "bytes": 2027,
+      "blob": "3dee7914d69b2ada68113568de2e3635ba136098",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_two_q_track",
+      "bytes": 15320,
+      "blob": "aeea6c493f3528d7d0f34a58b4226df124dd3404",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_search_two_q_uuid_album",
+      "bytes": 1136,
+      "blob": "8599412ec5d9fc644c372fbef670384d1f67b48f",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_set_rating_set_rating_album_aa_cleared",
+      "bytes": 5512,
+      "blob": "3d7d6316a4d1e3b208563af309137a59b87f0f97",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_set_rating_set_rating_album_va",
+      "bytes": 3685,
+      "blob": "fac5777be8043143debe499c39dced235be3c73b",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_set_rating_set_rating_artist_b",
+      "bytes": 4380,
+      "blob": "e05ee041fcf209d3deb0f3806bc08e3597ba737c",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_star_unstar_after_star_unstar",
+      "bytes": 6003,
+      "blob": "877be2cece5b1b14afda87b7086402f55597ab0b",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "server/ctrlsubsonic/testdata/test_update_playlist_after_update",
+      "bytes": 464,
+      "blob": "6c94ad4fef517306f688c0be62be12a9d8e756a6",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "tags/ffprobe/ffprobe.go",
+      "bytes": 3613,
+      "blob": "131606c003ba7848795bdd1138f295c1e675285b",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "tags/taglib/taglib.go",
+      "bytes": 1729,
+      "blob": "e8d05ca388d871cfc9a842e5363f941a2363468f",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "tags/tags.go",
+      "bytes": 6696,
+      "blob": "473d15eeed0d607166794dea088cca707d81ae51",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "tags/tags_test.go",
+      "bytes": 6193,
+      "blob": "051bdcef28292d48d2655f3a40736c7c38cfaca8",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "texttree/texttree.go",
+      "bytes": 2198,
+      "blob": "4c499e34be1aafa3e08b222eed2ab0c183e54a71",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "texttree/texttree_test.go",
+      "bytes": 1011,
+      "blob": "0a9f8d23225c3975eaf120d11a0b98b21f021c5f",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "transcode/testdata/5s.flac",
+      "bytes": 236420,
+      "blob": "75b894ecdcdea98e0a10f45d925f1f61865f3444",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "transcode/transcode.go",
+      "bytes": 10881,
+      "blob": "451389f30a1b3fb46cc097b0479afaf103d051d0",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "transcode/transcode_test.go",
+      "bytes": 4623,
+      "blob": "28ea5d78f1256e2509aaf85942c98839808222b3",
+      "kind": "test",
+      "mode": "100644"
+    },
+    {
+      "path": "transcode/transcoder_caching.go",
+      "bytes": 3085,
+      "blob": "ed92425a7435f174aca50fabe24df6100ae8c37a",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "transcode/transcoder_ffmpeg.go",
+      "bytes": 1165,
+      "blob": "160b70969fd8ed0bf5756c7f743a91a1a33e383e",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "transcode/transcoder_none.go",
+      "bytes": 517,
+      "blob": "18be3a0a4efa1e3b7a463cd2b7d12c983a3b2da3",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "version.go",
+      "bytes": 211,
+      "blob": "43e12d5311622a3d6152894b513b3c08fc9e0c1e",
+      "kind": "candidate",
+      "mode": "100644"
+    },
+    {
+      "path": "version.txt",
+      "bytes": 7,
+      "blob": "ca222b7cf394c7e48e13308f41fb4c49478f6e12",
+      "kind": "candidate",
+      "mode": "100644"
+    }
+  ],
+  "note": "Inventory only; categories are candidates, not confirmed facts."
+}

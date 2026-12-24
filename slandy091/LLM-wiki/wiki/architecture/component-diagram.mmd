@@ -1,0 +1,13 @@
+flowchart LR
+    %% C-server-01
+    M[HTTP ServeMux] -->|/admin/| A[Веб-контроллер]
+    %% C-server-02
+    M -->|/rest/| B[Subsonic API]
+    %% C-server-03
+    A -->|Запуск сканирования| S[Scanner]
+    %% C-server-04
+    B -->|Доступ к сканеру| S
+    %% C-server-05
+    S -->|Обход| F[Музыкальные каталоги]
+    %% C-server-06 C-server-07
+    S -->|Запись треков| D[(SQLite)]
