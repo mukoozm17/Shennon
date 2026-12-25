@@ -114,6 +114,32 @@
       ]
     },
     {
+      "path": "component-diagram.puml",
+      "sha256": "019f15b6fae48e158264b630d38aeacbcaf59c8eee2e6c45c69ebfc1a0a7440b",
+      "claims": [
+        "C-gonic-01",
+        "C-gonic-03",
+        "C-gonic-05",
+        "C-gonic-07",
+        "C-gonic-11",
+        "C-gonic-26",
+        "C-queue-01",
+        "C-scanner-01",
+        "C-scanner-05",
+        "C-scanner-06",
+        "C-server-02",
+        "C-server-04",
+        "C-server-05",
+        "C-server-06",
+        "C-server-07",
+        "C-server-10",
+        "C-server-12",
+        "C-server-13",
+        "C-server-14",
+        "C-server-19"
+      ]
+    },
+    {
       "path": "components.md",
       "sha256": "469a416e9cea947c80eec015d6ce090d8ebe0b67fa8491a50ca77ae7d805db4e",
       "claims": [

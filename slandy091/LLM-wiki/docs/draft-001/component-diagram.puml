@@ -1,0 +1,49 @@
+@startuml
+skinparam componentStyle uml2
+
+' C-gonic-05 C-gonic-07 C-gonic-11
+actor "Слушатель" as User
+
+' C-gonic-01 C-gonic-26
+component "Музыкальный клиент" as Client
+
+' C-gonic-01
+package "Gonic" {
+    ' C-gonic-01 C-gonic-03
+    interface "Subsonic API" as API
+
+    ' C-server-02 C-server-04
+    component "Subsonic Controller" as Controller
+    ' C-server-05 C-scanner-06
+    component "Music Scanner" as Scanner
+    ' C-scanner-05 C-scanner-06
+    component "Tag Reader" as Tags
+    ' C-server-06 C-server-19 — Data Access обозначает операции доступа к базе.
+    component "Data Access" as Data
+    ' C-server-12 C-server-14
+    component "Transcoder" as Transcoder
+
+    ' C-gonic-03 C-server-02
+    API - Controller
+    ' C-server-19 C-queue-01
+    Controller ..> Data
+    ' C-server-04 C-server-10
+    Controller ..> Scanner
+    ' C-server-12 C-server-13
+    Controller ..> Transcoder
+    ' C-scanner-06 C-scanner-05
+    Scanner ..> Tags
+    ' C-server-06 C-scanner-01
+    Scanner ..> Data
+}
+
+' C-server-07
+database "SQLite" as DB
+
+' C-gonic-05 C-gonic-07 C-gonic-11
+User --> Client
+' C-gonic-01 C-gonic-03 C-gonic-26
+Client ..> API
+' C-server-07 C-server-19
+Data --> DB
+@enduml
