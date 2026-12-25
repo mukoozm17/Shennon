@@ -1,0 +1,30 @@
+@startuml
+skinparam componentStyle uml2
+
+actor "Слушатель" as User
+
+component "Музыкальный клиент" as Client
+
+package "Gonic" {
+    interface "Subsonic API" as API
+
+    component "Subsonic Controller" as Controller
+    component "Music Scanner" as Scanner
+    component "Tag Reader" as Tags
+    component "Data Access" as Data
+    component "Transcoder" as Transcoder
+
+    API - Controller
+    Controller ..> Data
+    Controller ..> Scanner
+    Controller ..> Transcoder
+    Scanner ..> Tags
+    Scanner ..> Data
+}
+
+database "SQLite" as DB
+
+User --> Client
+Client ..> API
+Data --> DB
+@enduml
