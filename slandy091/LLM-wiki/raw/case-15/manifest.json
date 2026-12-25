@@ -1,0 +1,104 @@
+{
+  "case": 15,
+  "date": "2026-12-25",
+  "repository": "https://github.com/sentriz/gonic",
+  "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+  "sources": [
+    {
+      "id": "S-1",
+      "kind": "README",
+      "path": "README.md",
+      "url": "https://github.com/sentriz/gonic/blob/471e6f07375e8cffa547d2a8ff26a2364cff2e03/README.md",
+      "lines": "64-68",
+      "summary": "Запуск при старте, интервал, наблюдение за файлами и доступ через API.",
+      "sha256": "fd777bfa71960bbc887d8888ae632492b797928561144b6d7fb1033721831f67"
+    },
+    {
+      "id": "S-2",
+      "kind": "code",
+      "path": "cmd/gonic/gonic.go",
+      "url": "https://github.com/sentriz/gonic/blob/471e6f07375e8cffa547d2a8ff26a2364cff2e03/cmd/gonic/gonic.go",
+      "lines": "76,281,360-366,470-481,499-510",
+      "summary": "Передача флага контроллеру и запуск фоновых задач.",
+      "sha256": "ca9f361cfe6f127696dc8353023ce36fa8731a4e3fd643a40adbd41965b8cca1"
+    },
+    {
+      "id": "S-3",
+      "kind": "code",
+      "path": "scanner/scanner.go",
+      "url": "https://github.com/sentriz/gonic/blob/471e6f07375e8cffa547d2a8ff26a2364cff2e03/scanner/scanner.go",
+      "lines": "33,69-81,124-128,152-210,313-316,394-415",
+      "summary": "Занятость сканера, пакетная обработка событий, ошибки чтения тегов.",
+      "sha256": "a2ab01b0c622279517b5531923f799bef35989a71721b95cf7823d5c26b7e5d6"
+    },
+    {
+      "id": "S-8",
+      "kind": "code",
+      "path": "server/ctrlsubsonic/handlers_common.go",
+      "url": "https://github.com/sentriz/gonic/blob/471e6f07375e8cffa547d2a8ff26a2364cff2e03/server/ctrlsubsonic/handlers_common.go",
+      "lines": "150-160",
+      "summary": "Проверка роли и фоновый запуск startScan.",
+      "sha256": "b122dab790e979078c3de3ff75c20a8a6a76fad3d57105e9da276e15d0ae668a"
+    },
+    {
+      "id": "S-15",
+      "kind": "tests",
+      "path": "scanner/scanner_test.go",
+      "url": "https://github.com/sentriz/gonic/blob/471e6f07375e8cffa547d2a8ff26a2364cff2e03/scanner/scanner_test.go",
+      "lines": "926-961",
+      "summary": "TestTagErrors моделирует две ошибки тегов и повторный проход.",
+      "sha256": "27ae3d30f58d590e70d7406f74589b2891cee0928578deaaad510ee8ba7d76f6"
+    },
+    {
+      "id": "S-24",
+      "kind": "tests",
+      "path": "server/ctrlsubsonic/handlers_common_test.go",
+      "url": "https://github.com/sentriz/gonic/blob/471e6f07375e8cffa547d2a8ff26a2364cff2e03/server/ctrlsubsonic/handlers_common_test.go",
+      "lines": "107-145",
+      "summary": "TestStartScan проверяет права при уже занятом сканере.",
+      "sha256": "6249ab53537ee6f047fb2bc1b73c36337d8777a446f1c44991c858e6291120b8"
+    },
+    {
+      "id": "S-25",
+      "kind": "code",
+      "path": "CHANGELOG.md",
+      "url": "https://github.com/sentriz/gonic/blob/471e6f07375e8cffa547d2a8ff26a2364cff2e03/CHANGELOG.md",
+      "lines": "71",
+      "summary": "История ограничения startScan для обычных пользователей.",
+      "sha256": "7d5eb89bd594e3e3e754c32dfe30c08a3a4fc0a78c91d49605356b235af50237"
+    },
+    {
+      "id": "S-26",
+      "kind": "code",
+      "path": "version.txt",
+      "url": "https://github.com/sentriz/gonic/blob/471e6f07375e8cffa547d2a8ff26a2364cff2e03/version.txt",
+      "lines": "1",
+      "summary": "Строка версии для сравнения с сообщением о Windows.",
+      "sha256": "d1994e4942b06ec398ed7d9fa91ecce4079cd3f85ffe9e04588866291263149c"
+    },
+    {
+      "id": "GH-723",
+      "kind": "Issues",
+      "url": "https://github.com/sentriz/gonic/issues/723",
+      "path": "issues/GH-723.json",
+      "sha256": "8c4725cdd52f5b4ba83b45d3bbe33df9ad5849c0500be1bcfd45fb9ff22a50a6",
+      "summary": "Автор связывает потерю доступа обычного пользователя к запуску сканирования с изменением 2376c61. Предлагает вернуть прежнее поведение через параметр, изменение прав или откат. Имя --allow-scanning приведено как пример."
+    },
+    {
+      "id": "GH-768",
+      "kind": "Issues",
+      "url": "https://github.com/sentriz/gonic/issues/768",
+      "path": "issues/GH-768.json",
+      "sha256": "692ad8ead0402c5ee08299472a1edd9ec6d02265dcae5f4b16571c42e9b4ee43",
+      "summary": "По сообщению автора, сканирование из веб-интерфейса пропускает каталог целиком при наличии пустого или повреждённого файла M4A. Неподдерживаемое расширение в примере такого эффекта не даёт. В примере имени есть пробел после точки. Версия и реализация чтения тегов не названы."
+    },
+    {
+      "id": "GH-816",
+      "kind": "Issues",
+      "url": "https://github.com/sentriz/gonic/issues/816",
+      "path": "issues/GH-816.json",
+      "sha256": "60004a9505289ecda78ef56ca8222422591fc90142c3a17ee5b73631374f5cb1",
+      "summary": "Windows 22H2, Gonic 0.23.0 от 22.10.2026, включены сканирование при старте, интервал 60 минут и watcher. После копирования MP3 клиент Symfonium не видит новых файлов. В журнале ежечасно повторяется already scanning. После перезапуска файлы появились."
+    }
+  ]
+}

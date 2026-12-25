@@ -101,6 +101,60 @@
       "repo": "gonic",
       "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
       "path": "listenbrainz/listenbrainz_test.go"
+    },
+    {
+      "id": "S-18",
+      "repo": "gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "podcast/podcast.go"
+    },
+    {
+      "id": "S-19",
+      "repo": "gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "jukebox/jukebox.go"
+    },
+    {
+      "id": "S-20",
+      "repo": "gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "transcode/transcoder_caching.go"
+    },
+    {
+      "id": "S-21",
+      "repo": "gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "musicbrainz/musicbrainz.go"
+    },
+    {
+      "id": "S-22",
+      "repo": "gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "server/ctrlsubsonic/handlers_by_tags.go"
+    },
+    {
+      "id": "S-23",
+      "repo": "gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "server/ctrlsubsonic/handlers_by_folder.go"
+    },
+    {
+      "id": "S-24",
+      "repo": "gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "server/ctrlsubsonic/handlers_common_test.go"
+    },
+    {
+      "id": "S-25",
+      "repo": "gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "CHANGELOG.md"
+    },
+    {
+      "id": "S-26",
+      "repo": "gonic",
+      "commit": "471e6f07375e8cffa547d2a8ff26a2364cff2e03",
+      "path": "version.txt"
     }
   ]
 }

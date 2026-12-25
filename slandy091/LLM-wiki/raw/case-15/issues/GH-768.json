@@ -1,0 +1,12 @@
+{
+  "id": "GH-768",
+  "url": "https://github.com/sentriz/gonic/issues/768",
+  "title": "scan skips the entire directory when there is a broken file inside the directory",
+  "state": "closed",
+  "state_reason": "completed",
+  "created_at": "2026-11-24T23:49:56Z",
+  "updated_at": "2026-11-28T13:35:54Z",
+  "closed_at": "2026-11-28T13:35:54Z",
+  "summary": "По сообщению автора, сканирование из веб-интерфейса пропускает каталог целиком при наличии пустого или повреждённого файла M4A. Неподдерживаемое расширение в примере такого эффекта не даёт. В примере имени есть пробел после точки. Версия и реализация чтения тегов не названы.",
+  "comments": []
+}

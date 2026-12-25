@@ -1,0 +1,37 @@
+{
+  "id": "GH-723",
+  "url": "https://github.com/sentriz/gonic/issues/723",
+  "title": "Allow normal users to start a scan",
+  "state": "closed",
+  "state_reason": "completed",
+  "created_at": "2026-08-19T21:26:31Z",
+  "updated_at": "2026-11-03T14:38:37Z",
+  "closed_at": "2026-11-02T14:18:32Z",
+  "summary": "Автор связывает потерю доступа обычного пользователя к запуску сканирования с изменением 2376c61. Предлагает вернуть прежнее поведение через параметр, изменение прав или откат. Имя --allow-scanning приведено как пример.",
+  "comments": [
+    {
+      "url": "https://github.com/sentriz/gonic/issues/723#issuecomment-5359926551",
+      "created_at": "2026-08-20T18:16:32Z",
+      "updated_at": "2026-08-20T18:16:32Z",
+      "summary": "Ограничение объясняют риском перегрузки сервера. Допускают отдельную настройку."
+    },
+    {
+      "url": "https://github.com/sentriz/gonic/issues/723#issuecomment-5359969974",
+      "created_at": "2026-08-20T18:20:37Z",
+      "updated_at": "2026-08-20T18:20:37Z",
+      "summary": "Предложена полная модель разрешений."
+    },
+    {
+      "url": "https://github.com/sentriz/gonic/issues/723#issuecomment-5360718411",
+      "created_at": "2026-08-20T19:31:23Z",
+      "updated_at": "2026-08-20T19:31:23Z",
+      "summary": "Автор предлагает подготовить патч с параметром запуска."
+    },
+    {
+      "url": "https://github.com/sentriz/gonic/issues/723#issuecomment-6606683131",
+      "created_at": "2026-11-03T14:38:37Z",
+      "updated_at": "2026-11-03T14:38:37Z",
+      "summary": "Благодарность участнику без технических подробностей."
+    }
+  ]
+}

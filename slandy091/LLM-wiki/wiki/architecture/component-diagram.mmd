@@ -3,11 +3,27 @@ flowchart LR
     M[HTTP ServeMux] -->|/admin/| A[Веб-контроллер]
     %% C-server-02
     M -->|/rest/| B[Subsonic API]
-    %% C-server-03
+    %% C-server-03 C-server-09
     A -->|Запуск сканирования| S[Scanner]
-    %% C-server-04
-    B -->|Доступ к сканеру| S
+    %% C-server-04 C-server-10
+    B -->|Запуск через API| S
     %% C-server-05
     S -->|Обход| F[Музыкальные каталоги]
     %% C-server-06 C-server-07
     S -->|Запись треков| D[(SQLite)]
+    %% C-server-13
+    B -->|Запрос аудио| T[Транскодер с кэшем]
+    %% C-server-12 C-server-14
+    T -->|Преобразование| E[FFmpeg]
+    %% C-server-14
+    T -->|Чтение и запись| K[Кэш аудио]
+    %% C-server-15
+    B -->|Команды Jukebox| J[mpv]
+    %% C-server-16
+    B -->|События прослушивания| L[Last.fm и ListenBrainz]
+    %% C-server-17
+    B -->|Запрос каналов| P[Подкасты]
+    %% C-server-18
+    B -->|Управление списками| Q[Хранилище плейлистов]
+    %% C-server-19
+    B -->|Чтение очереди| D
